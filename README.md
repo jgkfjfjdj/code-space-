@@ -1,151 +1,168 @@
-<p align="center">
-  <img src=".github/stripes-banner-v2.png" alt="Gilla" width="100%">
-</p>
+![Gilla Open Source banner](docs/gilla-banner.png)
 
-<p align="center">
-  <a href="https://github.com/stripesvr/Gilla-Open-Source/stargazers"><img src="https://gilla-stat-tiles.wannabeweirdguy.workers.dev/repo/Gilla-Open-Source/stars.svg" alt="Stars" height="68"></a>
-  <a href="https://github.com/stripesvr/Gilla-Open-Source/forks"><img src="https://gilla-stat-tiles.wannabeweirdguy.workers.dev/repo/Gilla-Open-Source/forks.svg" alt="Forks" height="68"></a>
-  <img src="https://gilla-stat-tiles.wannabeweirdguy.workers.dev/repo/Gilla-Open-Source/views.svg" alt="Views" height="68">
-</p>
+# Gilla (fork of Gilla Project Open Source)
 
-A VR ape game for Quest, built in Unity with Photon Fusion and PlayFab. This is a fork of
-[stripesvr/Gilla-Open-Source](https://github.com/stripesvr/Gilla-Open-Source) with extra features on top.
+This project is built on **[Tdiz's Gilla Project Open Source](https://github.com/Tdiz-1/Gilla-Project-Open-Source)**:
+Gilla build 481502 (v70) turned into a working Unity project. Everything in [What's in it](#whats-in-it)
+is Tdiz's work; this fork adds the features in [Added in this fork](#added-in-this-fork) on top. Go
+star [Tdiz's repository](https://github.com/Tdiz-1/Gilla-Project-Open-Source) and follow
+[Tdiz](https://github.com/Tdiz-1) for updates to the base game.
 
-## $\color{#FF6A1C}{\textsf{Features}}$
+- **Not tested on a headset yet.** It should work on Quest, but there may be issues in VR.
+- **This fork's additions haven't been run in Unity yet** (see [Added in this fork](#added-in-this-fork)).
 
-- **Monsters** that hunt, grab and tear players apart, and you can play as one
-- **Game modes**: Be The Monster, Don't Splash, Hot Potato, Infection and Hide and Seek in the dark
-- **Friends and parties**: add players, see where your friends are, join or follow them
-- **Gold, bolts and torn-off body parts** you can grab and throw
-- **Doors** that crush your arms off
-- **A shop** with colours, cosmetics, a size menu and a bolt shop
-- **An in-game computer** to join codes, change your colour and more
-- **A jukebox** you can carry around that plays songs for the whole room
-- **Daily quests** that pay XP and coins
+## Added in this fork
 
-## $\color{#FF6A1C}{\textsf{Added in this fork}}$
-
-| Feature | What it does | Scripts (in `Assets/Gilla/Scripts/`) |
+| Feature | What it does | Scripts (in `Assets/Scripts/Assembly-CSharp/`) |
 |---------|--------------|---------|
-| Backflips | Flick the right stick down to backflip | `Player/Fork/GillaBackflip.cs` |
-| Emotes | HI!, GG, LOL, HELP! and DANCE! bubbles over your head, seen by the room | `Player/Fork/GillaEmotes.cs`, `GillaEmoteBubble.cs`, `Network/NetworkApe.Emotes.cs` |
-| Hot Potato | A lobby of its own (room `POTATO`): pass the fused potato by touch, last one standing wins | `Modes/Fork/GillaHotPotato.cs`, `Network/NetworkApe.HotPotato.cs` |
-| High fives | Slap hands with another player for a burst, a sound and a buzz | `Player/Fork/GillaHighFive.cs`, `Network/NetworkApe.HighFive.cs` |
-| Infection | A lobby of its own (room `INFECTION`): whoever a monster catches turns into one; survive 3 minutes to win | `Modes/Fork/GillaInfection.cs`, `GillaForkModes.cs`, `Network/NetworkApe.Modes.cs` |
-| Hide and Seek | A lobby of its own (room `HIDESEEK`), played in the dark: hiders get 30 s, seekers tag them with a hand and they join the seekers | `Modes/Fork/GillaHideSeek.cs`, `Network/NetworkApe.Modes.cs` |
-| Friends and parties | Computer FRIENDS page: add people in your room, see which room each friend is in, join them, or follow one as a party | `Backend/GillaFriends.cs`, `UI/GillaComputer.Friends.cs` |
-| Modes page | Computer MODES page: join a public Regular, Hot Potato, Infection or Hide and Seek room | `UI/GillaComputer.Friends.cs` |
-| Owner menu panel | The owner menu floats in front of you and is used with a right-hand pointer | `ModMenu/ModMenu.Panel.cs` |
-| More daily quests | Six new quests (see below) | `Progression/GillaQuests.cs` |
-| PlayFab CloudScript | The server side: coins, shop, quests, add-ons and admin | `CloudScript/gilla-cloudscript.js` |
-| Fixes | Bolt shop items spawn for everyone, banned players are kicked, fur texture set on URP | `Shop/GillaBoltShop.cs`, `Backend/GillaCloud.cs`, `Player/ApeColor.cs` |
+| Backflips | Flick the right stick down (B on PC) to backflip | `Fork/GillaBackflip.cs` |
+| Emotes | HI!, GG, LOL, HELP! and DANCE! bubbles over your head, seen by the room | `Fork/GillaEmotes.cs`, `Fork/GillaEmoteBubble.cs`, `Fork/NetworkApe.Emotes.cs` |
+| High fives | Slap hands with another player for a burst, a sound and a buzz | `Fork/GillaHighFive.cs`, `Fork/NetworkApe.HighFive.cs` |
+| Hot Potato | A lobby of its own (room `POTATO`), played in the base: pass the fused potato by touch, last one standing wins | `Fork/GillaHotPotato.cs`, `Fork/NetworkApe.HotPotato.cs` |
+| Hide and Seek in the dark | A lobby of its own (room `HIDESEEK`), played in the base with the lights out: hiders get 30 s, seekers tag them with a hand and they join the seekers | `Fork/GillaHideSeek.cs`, `Fork/GillaForkModes.cs`, `Fork/NetworkApe.Modes.cs` |
+| MODES page | A new page on the computer: 1-3 joins a public Regular, Hot Potato or Hide and Seek room | `Fork/GillaComputer.Modes.cs` |
+| Owner menu panel | On a headset, the owner menu floats in front of you and is used with a right-hand pointer | `Fork/ModMenu.Panel.cs` |
+| More daily quests | Six new quests (below) | `GillaQuests.cs` |
 
-All of these set themselves up at runtime, with no scene changes, except the Hot Potato button:
-duplicate a mode button (`GillaModeButton`) in `Main.unity` and set its Room to `POTATO`.
-Infection, Hide and Seek and the Hot Potato lobby can also be joined from the computer's MODES page.
-`NetVersion` is 41, so these builds don't share rooms with older ones.
+They set themselves up at runtime: no scene changes are needed. Hot Potato and Hide and Seek are
+joined from the computer's MODES page (or a mode button whose Room is `POTATO` or `HIDESEEK`).
+`NetworkBootstrap.NetVersion` is 71, so these builds don't share rooms with builds without the
+additions. Infection, friends and parties aren't in this list: the base game has its own.
 
-## $\color{#FF6A1C}{\textsf{Controls}}$
+### Controls added
 
-| Action | Quest | Desktop |
-|--------|-------|---------|
+| Action | Quest | PC |
+|--------|-------|----|
 | Backflip | Right stick down | B |
 | Emote: HI! | Click the left stick | 1 |
-| Emote: GG / LOL / HELP! / DANCE! | Hold the left stick and push up / right / left / down | 2 / 3 / 4 / 5 |
-| Owner menu: open or close | Y | M (editor) |
-| Owner menu: press a row | Point with your right hand, pull the right trigger | Click it (editor) |
-| Pass the hot potato | Touch another player with the hand holding it | - |
+| Emote: GG / LOL / HELP! / DANCE! | Hold the left stick in and push up / right / left / down | 2 / 3 / 4 / 5 |
 | High five | Swing a hand into another player's hand | - |
-| Tag a hider (Hide and Seek) | Touch them with either hand | - |
-| Friends / party | Computer: FRIENDS page. 1-6 pick, ENTER join, OPTION 2 follow, OPTION 3 remove, OPTION 1 add people in your room | - |
-| Change mode | Computer: MODES page, 1-4 | - |
+| Pass the hot potato / tag a hider | Touch another player with your hand | - |
+| Owner menu (panel) | Y opens or closes it; point with your right hand, pull the right trigger | M (as before) |
+| Change mode | Computer: MODES page, 1-3 | Same |
 
-## $\color{#FF6A1C}{\textsf{Daily quests}}$
+### New daily quests
 
-Three quests a day, picked from the list below. Each pays the XP shown plus 50 coins.
+DO 10 BACKFLIPS (150 XP), SEND 5 EMOTES (100), HIT SOMEONE WITH AN EGG (125), LIGHT 3 DYNAMITE
+(150), BUY FROM THE BOLT SHOP (125) and GIVE 3 HIGH FIVES (100). They join the 12 quests the game
+already had (a day's quests are still picked 3 at a time, and saved quests from before the update
+are kept). With the PlayFab economy on (the default, `GillaEconomySettings.asset`), coins for
+quests go straight to PlayFab, so the CloudScript needs no change for them.
 
-| Quest | XP | Quest | XP |
-|-------|----|-------|----|
-| Recycle 5 things | 200 | Travel 1000 metres | 175 |
-| Recycle a gold bar | 150 | Play Be The Monster | 200 |
-| Recycle a diamond | 300 | Get caught by a monster | 100 |
-| Recycle for 50 bolts | 200 | Play Don't Splash | 100 |
-| Open 10 hazard doors | 125 | **Do 10 backflips** | 150 |
-| Smash 3 windows | 125 | **Send 5 emotes** | 100 |
-| Use your flashlight 3 min | 150 | **Hit someone with an egg** | 125 |
-| | | **Light 3 dynamite** | 150 |
-| **Give 3 high fives** | 100 | **Buy from the bolt shop** | 125 |
+## What's in it
 
-New quests are in **bold**. To add one, add it to the end of `GillaQuests.Pool` and add its XP to
-the end of `QUEST_XP` in the CloudScript: the server pays by position in the list.
+**Game modes and maps**
+- **Be The Monster:** play as a monster and hunt the other players. Four maps (The Plant, Backrooms, The Caves and Halls) and four modes: 1 Monster, Infection (2+ players), Shapeshifter (3+) and 2 Monsters (4+).
+- **Server Panel** (Be The Monster lobby, private rooms only): a VIP takes control and picks the map, the mode, the game length (1 to 30 minutes), who the monsters are and whether the announcer is on. With nobody in control, rounds go back to voting.
+- **Sandbox:**
+  - A warehouse full of dummies, explosives, crates, drums and a hydraulic press, with a separate room for the dummy pads.
+  - A PvP zone past the red line.
+  - The **Shredder**: throw in props, dummies or bodies, or climb in yourself, and the pieces ride its conveyor belt out.
+  - **Water balloons** from the splash bucket.
+- **Don't Splash.**
 
-## $\color{#FF6A1C}{\textsf{Getting started}}$
+**Monsters**
+- Grinner, Robot, Pickaxe, Rot, Crush, Mako, Angel and more, with gore: torn-off limbs and heads, wounds and bodies left behind.
+- The Robot's saw cuts on contact, and Crush's fist breaks bodies into chunks.
+- As a monster you can **climb walls**, crouch (right stick click) and jump (left stick click). The Pickaxe monster's pick sticks into walls and can hold and pry apes.
+- **Monster skins** from a daily crate, worn from the Gilla Lab's MONSTERS tab.
 
-1. Install Unity **6000.3.27f1**, with Android Build Support if you want to build for Quest.
-2. Clone this repo and add the folder in Unity Hub. The first import takes a while.
-3. Open `Assets/Gilla/Scenes/Loading.unity` and press Play.
+**Mining**
+- The caves and the **Deep Mines** (down the lift), with copper, silver, gold, cyanite, emerald and giant ore growths.
+- Sell ore in the recycler for **Bolts** and spend them in the bolt shop: the Obsidian Pickaxe, the Tactical Backpack and the Tablet.
 
-## $\color{#FF6A1C}{\textsf{Online setup}}$
+**Shop and cosmetics**
+- Cosmetics, skins, toys and bundles bought with **Coins**, including the Cowboy, Nerd, Boss and VIP bundles. The mouth (tongue, teeth, pacifier and more) and hand cosmetics can be worn.
+- Mod menu add-ons: Size, Punch, OP and Teleport menus.
 
-This fork already has its Photon and PlayFab IDs set. To use your own, change them here:
+**Everything else**
+- Doors that cut players in two and tear off arms.
+- An in-game computer: rooms by code, colour, settings, parties and audio.
+- Friends and parties.
+- A LIV camera that follows you between lobbies.
+- Staff roles and name tags checked by the server.
+- Desktop controls for playing without a headset.
+- Tuned to run on Quest.
 
-| Setting | File |
-|---------|------|
-| Photon Fusion app ID | `Assets/Gilla/Resources/PhotonAppSettings.asset` (`AppIdFusion`) |
-| Photon Voice app ID | `Assets/Gilla/Resources/PhotonAppSettings.asset` (`AppIdVoice`) |
-| PlayFab title ID | `Assets/Gilla/Resources/PlayFabSharedSettings.asset` (`TitleId`), and the copy in `Assets/PlayFabSDK/Shared/Public/Resources/` |
+## Getting started
 
-Then, in PlayFab:
+1. Install Unity **6000.3.21f1**. Add **Android Build Support** if you want to build for Quest.
+2. Clone this repository (it's big, about 5 GB) and add the folder to Unity Hub. The first import takes a while.
+3. Open `Assets/Scenes/Loading.unity` and press **Play**.
 
-1. Upload `CloudScript/gilla-cloudscript.js` under **Automation > CloudScript > Revisions (Legacy)** and deploy it (again whenever it changes: friends and the new quests need the latest one).
-2. To be an owner, put your PlayFab ID in the Title Internal Data key `GillaOwners`.
+This copy is set up for **this fork's** servers (its own Photon apps and PlayFab title, see [Use your own servers](#use-your-own-servers)).
 
-## $\color{#FF6A1C}{\textsf{Project structure}}$
+### Desktop controls
 
-```
-Assets/
-├── Gilla/                      Everything that's the game's own
-│   ├── Scenes/                 Loading.unity (start here), Main.unity and Main's baked data
-│   ├── Scripts/                All the game's code, by system:
-│   │   ├── Network/            Photon Fusion: joining rooms, each player's networked ape
-│   │   ├── Backend/            PlayFab sign-in, purchases, names and titles, friends
-│   │   ├── Progression/        Daily quests, XP and levels, coins and bolts, leaderboard
-│   │   ├── Player/             The VR rig, hands, avatar, turning, kill cam, name tags
-│   │   │   └── Fork/           Backflips, emotes and high fives
-│   │   ├── Monsters/           Monster AI, playing as a monster, monster gore and wounds
-│   │   ├── Gore/               Blood, wounds, tearing off limbs, corpses, stains
-│   │   ├── Modes/              Be The Monster, Don't Splash, map votes, rounds
-│   │   │   └── Fork/           Hot Potato, Infection, Hide and Seek
-│   │   ├── Items/              Grabbable items: dynamite, eggs, pickaxe, bear trap, boombox
-│   │   ├── Shop/               Cosmetics, the cosmetic terminal, shop stands, bolt shop
-│   │   ├── ModMenu/            The owner/OP/size menus and who gets them
-│   │   ├── UI/                 HUD, toasts, pixel font, in-game computer, boards
-│   │   ├── World/              Doors, glass, lighting, surfaces, map areas, test dummies
-│   │   ├── Audio/              Music, sound effects, voice
-│   │   └── GorillaLocomotion/  Arm-based movement (the Player class)
-│   ├── Editor/                 Editor-only tools: build, checks, play tests, XR and Fusion setup
-│   ├── Prefabs/                Players, monsters, items and props
-│   ├── Meshes/                 Models
-│   ├── Materials/              Materials (Physics/ holds the physic material)
-│   ├── Textures/               Textures, with Cubemaps/ and Sprites/
-│   ├── Shaders/                Ape fur, gore and effects shaders (Compute/ for compute shaders)
-│   ├── Animation/              Clips/, Controllers/ and Avatars/
-│   ├── Audio/                  Sound effects and music
-│   ├── Fonts/                  Pixel fonts
-│   ├── Data/                   ScriptableObjects/ (catalogs, settings) and Text/ (font maps, update notes)
-│   ├── Resources/              Loaded by name at runtime: Photon and PlayFab settings, catalogs, gore
-│   └── Settings/               The URP volume profile
-├── Photon/                     Photon Fusion and Voice SDKs
-├── PlayFabSDK/                 PlayFab SDK
-└── XR/                         OpenXR settings (kept here, where XR setup expects them)
-CloudScript/                    PlayFab server script
-```
+| Key | Action |
+| --- | --- |
+| W A S D | Walk |
+| Shift | Sprint |
+| Space | Jump |
+| Left Ctrl | Crouch |
+| Hold right mouse | Look around |
+| F | Fly (Space / Ctrl to go up and down) |
+| N | Noclip while flying |
+| Z | Click mode: left click presses what's under the cursor |
+| Left mouse | Grip with both hands |
+| Q / E | Grip with the left / right hand |
+| R | Light the dynamite you're holding |
+| M | Open or close the mod menu |
+| B | Backflip |
+| 1-5 | Emotes: HI!, GG, LOL, HELP!, DANCE! |
 
-Most scripts are reconstructed from a built game, so many have `/* ? */` marks where the
-reconstruction wasn't sure, and big classes are split across `.part2`, `.part3`... files.
-Scripts that start with `// Redux` were added or fixed by hand.
+### Building for Quest
 
-## $\color{#FF6A1C}{\textsf{Notes}}$
+1. Switch the build target to **Android** (**File → Build Profiles**). The project is already set up for Quest.
+2. Plug in the headset and use **Build And Run**, or **Gilla → Build Quest APK**.
 
-This is a hobby project, so it's not perfect. Some textures and shaders are approximations of the
-original, and some systems are still rough. Bug reports, fixes and ideas are welcome.
+## Use your own servers
+
+This fork's IDs are already in these files. To use your own, replace them:
+
+| Setting | File | Field |
+| --- | --- | --- |
+| Photon Fusion app ID | `Assets/Resources/PhotonAppSettings.asset` | `AppIdFusion` |
+| Photon Voice app ID | `Assets/Resources/PhotonAppSettings.asset` | `AppIdVoice` |
+| PlayFab title ID | `Assets/PlayFabSDK/Shared/Public/Resources/PlayFabSharedSettings.asset` | `TitleId` |
+| LIV tracking ID (optional, for the LIV camera) | `Assets/Resources/LckSettings.asset` | `TrackingId` |
+
+Create the Photon apps (one **Fusion**, one **Voice**) at [photonengine.com](https://www.photonengine.com/) and the PlayFab title at [playfab.com](https://playfab.com/). Then set up the PlayFab title:
+
+1. **Currencies:** in Game Manager, under **Economy (Legacy) → Currencies**, create these two currencies before importing the catalog:
+
+   | Code | Display name | Initial deposit |
+   | --- | --- | ---: |
+   | `CO` | Coins | 500 |
+   | `BO` | Bolts | 0 |
+
+2. **Catalog:** under **Economy (Legacy) → Catalogs**, create a catalog named **`Cosmetics`** and upload `PlayFab/GillaCatalog_Cosmetics.json`.
+3. **API features:** under **Title settings → API Features**:
+   - **Uncheck Disable player creation using Client/LoginWithCustomId** (under DISABLE PLAYER CREATIONS). New titles have it checked, and then the game can't sign anyone in, so no players show up in your title.
+   - Turn on **Allow client to add virtual currency** and **Allow client to subtract virtual currency**.
+4. **CloudScript:** this runs staff, ownership checks, admin tools and reports.
+   - Open `PlayFab/CloudScript/gilla_cloudscript.js` and put your PlayFab ID in place of `YOUR_PLAYFAB_ID` in the `STAFF` block. Your PlayFab ID is in Game Manager under **Players** after you've pressed Play once.
+   - Optionally, paste a Discord webhook URL into `DISCORD_WEBHOOK_URL` for player reports.
+   - Under **Automation → CloudScript (Legacy) → Revisions**, upload the file and **deploy** it. More details are in `PlayFab/CloudScript/README.md`.
+5. **Your menu:** press **Play** again. Hold **Y** on the left controller (or press **M** in the editor) to open the owner menu.
+
+Staff roles go in the same `STAFF` block. Owners and devs get the owner menu; admins and moderators get the staff menu. The CONTENT CREATOR, BETA and VIP tags are items: grant `CreatorTag`, `BetaTag` or `VipTag` in the player's inventory.
+
+### PlayFab titles made after November 1, 2026
+
+PlayFab doesn't let titles created after November 1, 2026 use the legacy economy: every call answers *"This request is not allowed due to API usage limits for the title"*, so cosmetics and coins never load. The game notices this and switches to PlayFab's **Economy v2** on its own. On a new title, skip steps 1 and 2 above and do this instead:
+
+1. In Unity, open **Gilla → PlayFab → Upload Economy v2 Catalog**. Enter your title ID and secret key (Game Manager → **Title settings → Secret Keys**), then press **Upload**. The key is only used for the upload and isn't saved. This turns Economy v2 on and adds Coins (`CO`), Bolts (`BO`) and every cosmetic, add-on, monster, skin and bundle. Each item's Friendly ID is its item id.
+2. Still uncheck **Disable player creation using Client/LoginWithCustomId** (step 3). You don't need the virtual currency settings.
+3. Deploy the CloudScript (step 4). In Economy v2 it gives new players their 500 starting Coins and adds the Coins and Bolts they earn.
+4. To give items by hand, go to **Players → the player → Inventory (V2)** and add them by Friendly ID, for example `PartyHat`, `CO` or a bundle like `Cowboy`.
+
+In Economy v2, skin crates are rolled by the game and only give skins you don't have yet. More details are in `PlayFab/README.md`. To try Economy v2 on an older title, set **Economy** to **V2Only** in `Assets/Resources/GillaEconomySettings.asset`.
+
+## Notes
+
+- **Bakery isn't included.** It's a paid Asset Store package. The baked lighting is included and works without it; you only need your own copy of Bakery to rebake the lighting.
+- A few scripts started from code in [stripesvr/Gilla-Open-Source](https://github.com/stripesvr/Gilla-Open-Source).
+- Fan-made and not affiliated with Gilla's developers.
+
+The base project is made by **Tdiz**: ⭐ star [Gilla Project Open Source](https://github.com/Tdiz-1/Gilla-Project-Open-Source) and [follow Tdiz](https://github.com/Tdiz-1) for updates.

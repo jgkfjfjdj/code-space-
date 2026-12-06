@@ -112,3 +112,11 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Local backups made while restoring the project (not part of the game)
+/_Backups/
+/_Backups.meta
+
+# APK builds (Gilla > Build Quest APK) and the Burst debug info a build leaves next to them
+/GIllaAPK/
+*_BurstDebugInformation_DoNotShip/
