@@ -306,8 +306,9 @@ public class GillaBoltShop : MonoBehaviour
         else rot = Quaternion.identity;
 
         NetworkBootstrap boot = NetworkBootstrap.Instance;
-        NetworkRunner runner = null;
-        if (boot != null) runner = boot.GetComponent<NetworkRunner>() /* ? */;
+        // Fix (OreosDevHub/Gilla-Open-Source-Fixes): the runner lives on a child object of the
+        // bootstrap, so GetComponent on the bootstrap never found it and every buy spawned locally.
+        NetworkRunner runner = boot != null ? boot.Runner : null;
         if (runner != null && runner.IsRunning)
         {
             if (boot.Joining)
@@ -316,15 +317,20 @@ public class GillaBoltShop : MonoBehaviour
                 return false;
             }
             NetworkObject netObj;
-            if (prefab.TryGetComponent<NetworkObject>(out netObj))
+            if (!prefab.TryGetComponent<NetworkObject>(out netObj))
             {
-                NetworkObject spawned = runner.Spawn(netObj, pos, rot, null, null, (NetworkSpawnFlags)4);
-                if (spawned != null) return true;
+                Debug.LogWarning("[GillaBoltShop] prefab '" + prefab.name + "' has no NetworkObject, can't spawn it on the network");
                 why = "THAT DIDN'T WORK";
                 return false;
             }
-            why = "THAT DIDN'T WORK";
-            return false;
+            NetworkObject spawned = runner.Spawn(netObj, pos, rot, null, null, (NetworkSpawnFlags)4);
+            if (spawned == null)
+            {
+                Debug.LogWarning("[GillaBoltShop] runner.Spawn returned null for '" + prefab.name + "'");
+                why = "THAT DIDN'T WORK";
+                return false;
+            }
+            return true;
         }
         GameObject go = UnityEngine.Object.Instantiate<GameObject>(prefab, pos, rot);
         go.name = prefab.name;

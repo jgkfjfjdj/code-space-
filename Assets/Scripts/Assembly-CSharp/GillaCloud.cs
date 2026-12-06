@@ -373,7 +373,8 @@ public partial class GillaCloud : MonoBehaviour
         NetworkRunner runner = null;
         if (NetworkBootstrap.Instance != null)
         {
-            runner = NetworkBootstrap.Instance.GetComponent<NetworkRunner>(); /* ? */
+            // Fix: the runner is on a child object (see GillaBoltShop), so ask the bootstrap for it.
+            runner = NetworkBootstrap.Instance.Runner;
         }
         if (runner != null && runner.IsRunning)
         {

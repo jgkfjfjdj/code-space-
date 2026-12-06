@@ -101,6 +101,12 @@ public class ApeColor : MonoBehaviour
         tex.SetPixels32(pixels);
         tex.Apply(true);
         mat.mainTexture = tex;
+        // Fix (OreosDevHub/Gilla-Open-Source-Fixes): URP shaders read _BaseMap; set it outright
+        // in case the material's shader doesn't mark _BaseMap as its [MainTexture].
+        if (mat.HasProperty("_BaseMap"))
+        {
+            mat.SetTexture("_BaseMap", tex);
+        }
     }
 
     private void OnDestroy()
