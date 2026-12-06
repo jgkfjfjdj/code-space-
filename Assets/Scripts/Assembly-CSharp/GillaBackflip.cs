@@ -16,7 +16,8 @@
 // On PC with no headset (DesktopTestRig) press B: there the desktop rig owns the body's turn, so
 // only the camera flips (with the same hop).
 //
-// Each whole flip counts toward the "DO 10 BACKFLIPS" daily quest (GillaQuests.Stat.Backflips).
+// Each whole flip counts toward the "DO 10 BACKFLIPS" daily quest (GillaQuests.Stat.Backflips),
+// at most one every countEvery seconds (3 by default).
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -49,6 +50,8 @@ public class GillaBackflip : MonoBehaviour
     public float buzz = 0.35f;
     [Tooltip("Played at your head as the flip starts (one of them). Optional.")]
     public AudioClip[] whooshes;
+    [Tooltip("Seconds after a flip counts toward the daily quest before another can: flips in between still happen, they just don't count.")]
+    public float countEvery = 3f;
 
     private const Key DeskKey = Key.B;
     private const float FullTurn = 360f;
@@ -65,6 +68,7 @@ public class GillaBackflip : MonoBehaviour
     private float startedAt;
     private float nextFlip;
     private float turned;
+    private float nextCounted;
     private Vector3 axis;
     private Quaternion upright;
 
@@ -264,8 +268,13 @@ public class GillaBackflip : MonoBehaviour
         if (t >= 1f)
         {
             End();
-            // Only a whole flip counts (one cut short by a grab or the monster doesn't).
-            GillaQuests.Report(GillaQuests.Stat.Backflips, 1);
+            // Only a whole flip counts (one cut short by a grab or the monster doesn't), and at
+            // most one every countEvery seconds, so the quest can't be spammed through.
+            if (Time.time >= nextCounted)
+            {
+                nextCounted = Time.time + countEvery;
+                GillaQuests.Report(GillaQuests.Stat.Backflips, 1);
+            }
         }
     }
 
