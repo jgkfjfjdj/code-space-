@@ -17,13 +17,15 @@ public class NetworkBootstrap : MonoBehaviour
     {
         Regular = 0,
         Monster = 1,
-        Splash = 2
+        Splash = 2,
+        Potato = 3      // Redux: HOT POTATO (GillaHotPotato)
     }
 
     public NetworkObject apePrefab;
     [Tooltip("What every room's name starts with: this, the version, the kind of lobby and the code.")]
     public string roomName = "Gilla";
-    public const int NetVersion = 39;
+    // Redux: 40 for the emote and Hot Potato additions to NetworkApe (older builds can't share a room).
+    public const int NetVersion = 40;
     public const int PublicCodeLength = 5;
     public const string CodeChars = "BCDFGHJKLMNPQRSTVWXZ23456789";
     public static int TestRoomSize;
@@ -71,6 +73,7 @@ public class NetworkBootstrap : MonoBehaviour
     {
         if (kind == Lobby.Monster) return "MONSTER";
         if (kind == Lobby.Splash) return "SPLASH";
+        if (kind == Lobby.Potato) return "POTATO";
         return "";
     }
 
@@ -78,6 +81,7 @@ public class NetworkBootstrap : MonoBehaviour
     {
         if (code == "MONSTER") return Lobby.Monster;
         if (code == "SPLASH") return Lobby.Splash;
+        if (code == "POTATO") return Lobby.Potato;
         return Lobby.Regular;
     }
 
@@ -120,6 +124,7 @@ public class NetworkBootstrap : MonoBehaviour
     {
         if (kind == Lobby.Monster) return "BE THE MONSTER";
         if (kind == Lobby.Splash) return "DON'T SPLASH";
+        if (kind == Lobby.Potato) return "HOT POTATO";
         return "REGULAR";
     }
 
