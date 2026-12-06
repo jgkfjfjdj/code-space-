@@ -140,7 +140,8 @@ public class GillaOnline : MonoBehaviour
     private static Photon.Realtime.AppSettings ToRealtimeSettings(FusionAppSettings config) /* ? */
     {
         Photon.Realtime.AppSettings s = new Photon.Realtime.AppSettings();
-        s.AppIdRealtime = config.AppIdRealtime;
+        // Fix: PhotonAppSettings only sets AppIdFusion; fall back to it so the online count connects.
+        s.AppIdRealtime = string.IsNullOrEmpty(config.AppIdRealtime) ? config.AppIdFusion : config.AppIdRealtime;
         s.AppVersion = config.AppVersion;
         s.FixedRegion = config.FixedRegion;
         s.Server = config.Server;
