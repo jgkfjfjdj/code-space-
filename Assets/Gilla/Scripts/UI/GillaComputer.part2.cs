@@ -6,7 +6,7 @@ public partial class GillaComputer : MonoBehaviour
 {
     static GillaComputer()
     {
-        PageNames = new string[] { "CODE", "COLOR", "SETTINGS", "MUSIC" };
+        PageNames = new string[] { "CODE", "COLOR", "SETTINGS", "MUSIC", "FRIENDS", "MODES" };
         BaseMap = Shader.PropertyToID("_BaseMap");
         rgb = new int[3] /* ? initial values from static data */;
         typed = "";

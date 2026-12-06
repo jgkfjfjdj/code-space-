@@ -18,7 +18,7 @@ public partial class GillaComputer : MonoBehaviour
     public const int ColorPage = 1;
     public const int SettingsPage = 2;
     public const int MusicPage = 3;   // Redux (GillaComputer.Music.cs)
-    private static readonly string[] PageNames = new[] { "CODE", "COLOR", "SETTINGS", "MUSIC" };
+    private static readonly string[] PageNames = new[] { "CODE", "COLOR", "SETTINGS", "MUSIC", "FRIENDS", "MODES" };   // Redux: FRIENDS, MODES (GillaComputer.Friends.cs)
     private const int W = 320;
     private const int H = 240;
     private const int MaxCode = 8;
@@ -201,6 +201,14 @@ public partial class GillaComputer : MonoBehaviour
         else if (page == MusicPage)
         {
             MusicKey(id, digit);
+        }
+        else if (page == FriendsPage)
+        {
+            FriendsKey(id, digit);
+        }
+        else if (page == ModesPage)
+        {
+            ModesKey(id, digit);
         }
         else
         {
@@ -422,7 +430,8 @@ public partial class GillaComputer : MonoBehaviour
             GillaTurn.Describe(), GillaPlayerPunching.On.ToString(), "|",
             players.ToString(), "|", total.ToString(),
             NetworkBootstrap.PlayerId, kind, room, "|",
-            boot != null ? boot.WaitingCode : ""
+            boot != null ? boot.WaitingCode : "", "|",
+            FriendsState()
         });
         if (!force && state == shown && tex != null)
         {
@@ -477,6 +486,14 @@ public partial class GillaComputer : MonoBehaviour
         else if (page == MusicPage)
         {
             DrawMusic(hint);
+        }
+        else if (page == FriendsPage)
+        {
+            DrawFriends(hint);
+        }
+        else if (page == ModesPage)
+        {
+            DrawModes(hint);
         }
         else
         {

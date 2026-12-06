@@ -18,14 +18,17 @@ public class NetworkBootstrap : MonoBehaviour
         Regular = 0,
         Monster = 1,
         Splash = 2,
-        Potato = 3      // Redux: HOT POTATO (GillaHotPotato)
+        Potato = 3,     // Redux: HOT POTATO (GillaHotPotato)
+        Infection = 4,  // Redux: INFECTION (GillaInfection)
+        HideSeek = 5    // Redux: HIDE AND SEEK in the dark (GillaHideSeek)
     }
 
     public NetworkObject apePrefab;
     [Tooltip("What every room's name starts with: this, the version, the kind of lobby and the code.")]
     public string roomName = "Gilla";
-    // Redux: 40 for the emote and Hot Potato additions to NetworkApe (older builds can't share a room).
-    public const int NetVersion = 40;
+    // Redux: 41 for the emote, Hot Potato, high five, Infection and Hide and Seek additions to
+    // NetworkApe (older builds can't share a room).
+    public const int NetVersion = 41;
     public const int PublicCodeLength = 5;
     public const string CodeChars = "BCDFGHJKLMNPQRSTVWXZ23456789";
     public static int TestRoomSize;
@@ -74,6 +77,8 @@ public class NetworkBootstrap : MonoBehaviour
         if (kind == Lobby.Monster) return "MONSTER";
         if (kind == Lobby.Splash) return "SPLASH";
         if (kind == Lobby.Potato) return "POTATO";
+        if (kind == Lobby.Infection) return "INFECTION";
+        if (kind == Lobby.HideSeek) return "HIDESEEK";
         return "";
     }
 
@@ -82,6 +87,8 @@ public class NetworkBootstrap : MonoBehaviour
         if (code == "MONSTER") return Lobby.Monster;
         if (code == "SPLASH") return Lobby.Splash;
         if (code == "POTATO") return Lobby.Potato;
+        if (code == "INFECTION") return Lobby.Infection;
+        if (code == "HIDESEEK") return Lobby.HideSeek;
         return Lobby.Regular;
     }
 
@@ -125,6 +132,8 @@ public class NetworkBootstrap : MonoBehaviour
         if (kind == Lobby.Monster) return "BE THE MONSTER";
         if (kind == Lobby.Splash) return "DON'T SPLASH";
         if (kind == Lobby.Potato) return "HOT POTATO";
+        if (kind == Lobby.Infection) return "INFECTION";
+        if (kind == Lobby.HideSeek) return "HIDE AND SEEK";
         return "REGULAR";
     }
 

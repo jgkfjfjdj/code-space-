@@ -23,7 +23,8 @@ public static class GillaQuests
         Emotes = 14,        // Redux: GillaEmotes, each emote you send
         EggHits = 15,       // Redux: GillaEgg, an egg you threw hitting another player
         DynamiteLit = 16,   // Redux: GillaDynamite, each stick you light
-        BoltShopBuys = 17   // Redux: GillaBoltShop, each thing you buy
+        BoltShopBuys = 17,  // Redux: GillaBoltShop, each thing you buy
+        HighFives = 18      // Redux: GillaHighFive, each high five (once per partner every 10 s)
     }
 
     public sealed class Quest
@@ -63,6 +64,7 @@ public static class GillaQuests
         new Quest(Stat.EggHits, 1, 125, "HIT SOMEONE WITH AN EGG"),
         new Quest(Stat.DynamiteLit, 3, 150, "LIGHT 3 DYNAMITE"),
         new Quest(Stat.BoltShopBuys, 1, 125, "BUY FROM THE BOLT SHOP"),
+        new Quest(Stat.HighFives, 3, 100, "GIVE 3 HIGH FIVES"),
     };
     // Redux: how many quests there were before the backflip one. A day whose quests were already
     // picked from a shorter list (saved before an update) keeps them, so nobody's half-done

@@ -72,8 +72,8 @@ var ADDONS = {
 var BOLT_SHOP = { Dynamite: 50, BearTrap: 35, Egg: 5 };
 
 // Daily quests (GillaQuests.Pool, by index): the XP each pays. 12: DO 10 BACKFLIPS, 13: SEND 5 EMOTES,
-// 14: HIT SOMEONE WITH AN EGG, 15: LIGHT 3 DYNAMITE, 16: BUY FROM THE BOLT SHOP.
-var QUEST_XP = [200, 150, 300, 200, 125, 125, 150, 125, 175, 200, 100, 100, 150, 100, 125, 150, 125];
+// 14: HIT SOMEONE WITH AN EGG, 15: LIGHT 3 DYNAMITE, 16: BUY FROM THE BOLT SHOP, 17: GIVE 3 HIGH FIVES.
+var QUEST_XP = [200, 150, 300, 200, 125, 125, 150, 125, 175, 200, 100, 100, 150, 100, 125, 150, 125, 100];
 
 // Admin roles (ModMenu.Admin.cs) -> the marker in "owned" the game looks for (ModMenuAccess.Adopt).
 var ROLES = { owner: "ModMenu", op: "OPMenu", size: "SizeMenu", punch: "PunchMenu" };
@@ -419,3 +419,138 @@ function whole(v) {
 function clip(v, most) {
     return v === undefined || v === null ? "" : String(v).substring(0, most);
 }
+
+// ---------------------------------------------------------------- friends and parties (GillaFriends)
+//
+// Friends are PlayFab friends, added from the players in your room. Where each player is (their
+// room's code, its lobby, whether it's public, and when they said so) is kept in three player
+// statistics, written here, so one GetFriendsList call can say where all of your friends are.
+// A private room's code is only shown to friends who've added each other ("mutual" tag on both).
+
+var WHERE_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";   // a room code's letters, 1-36 (0: none)
+var MOST_FRIENDS = 50;
+var FRESH_MINUTES = 5;               // where a player said they were counts for this long
+
+function isPlayerId(id) {
+    return /^[0-9A-F]{8,20}$/i.test(String(id || ""));
+}
+
+function minutesNow() {
+    return Math.floor((Date.now() - DAY_ZERO) / 60000);
+}
+
+// Four letters of a code to a number (base 37) and back.
+function packCode(code, from) {
+    var n = 0;
+    for (var i = 0; i < 4; i++) {
+        var c = code.charAt(from + i);
+        var v = c ? WHERE_CHARS.indexOf(c) + 1 : 0;
+        n = n * 37 + (v > 0 ? v : 0);
+    }
+    return n;
+}
+
+function unpackCode(n) {
+    var out = "";
+    for (var i = 0; i < 4; i++) {
+        var v = n % 37;
+        n = Math.floor(n / 37);
+        out = (v > 0 ? WHERE_CHARS.charAt(v - 1) : "") + out;
+    }
+    return out;
+}
+
+function friendsOf(playFabId) {
+    var got = server.GetFriendsList({
+        PlayFabId: playFabId,
+        ProfileConstraints: { ShowDisplayName: true, ShowStatistics: true }
+    });
+    return (got && got.Friends) || [];
+}
+
+function hasFriend(list, id) {
+    for (var i = 0; i < list.length; i++) {
+        if (String(list[i].FriendPlayFabId).toUpperCase() === String(id).toUpperCase()) return list[i];
+    }
+    return null;
+}
+
+// Where you are now: { room: "ABCD", kind: 0-7, pub: true/false } (room "" for no room).
+handlers.SetWhere = function (args, context) {
+    var room = String(args && args.room || "").toUpperCase().replace(/[^0-9A-Z]/g, "").substring(0, 8);
+    var kind = Math.max(0, Math.min(7, whole(args && args.kind)));
+    var pub = !!(args && args.pub);
+    server.UpdatePlayerStatistics({
+        PlayFabId: currentPlayerId,
+        Statistics: [
+            { StatisticName: "WhereA", Value: packCode(room, 0) },
+            { StatisticName: "WhereB", Value: packCode(room, 4) },
+            { StatisticName: "WhereAt", Value: minutesNow() * 16 + kind * 2 + (pub ? 1 : 0) }
+        ]
+    });
+    return { refused: "" };
+};
+
+// Your friends, and where each one is.
+handlers.GetFriends = function (args, context) {
+    var list = friendsOf(currentPlayerId);
+    var now = minutesNow();
+    var out = [];
+    for (var i = 0; i < list.length && out.length < MOST_FRIENDS; i++) {
+        var f = list[i];
+        var stats = {};
+        var all = (f.Profile && f.Profile.Statistics) || [];
+        for (var j = 0; j < all.length; j++) stats[all[j].Name] = all[j].Value;
+        var at = stats.WhereAt || 0;
+        var minutes = Math.floor(at / 16);
+        var kind = Math.floor(at / 2) % 8;
+        var pub = at % 2 === 1;
+        var mutual = (f.Tags || []).indexOf("mutual") >= 0;
+        var fresh = at > 0 && now - minutes <= FRESH_MINUTES;
+        var room = fresh ? unpackCode(stats.WhereA || 0) + unpackCode(stats.WhereB || 0) : "";
+        var hidden = room.length > 0 && !pub && !mutual;
+        out.push({
+            id: f.FriendPlayFabId,
+            name: clip(f.TitleDisplayName || (f.Profile && f.Profile.DisplayName) || "", 16),
+            room: hidden ? "" : room,
+            kind: room.length > 0 ? kind : 0,
+            pub: pub,
+            hidden: hidden,
+            online: fresh,
+            mutual: mutual,
+            ago: at > 0 ? Math.max(0, now - minutes) : -1
+        });
+    }
+    return { refused: "", friends: out };
+};
+
+handlers.AddFriend = function (args, context) {
+    var id = String(args && args.id || "").toUpperCase();
+    if (!isPlayerId(id) || id === String(currentPlayerId).toUpperCase()) return { refused: "no such player" };
+    var mine = friendsOf(currentPlayerId);
+    if (hasFriend(mine, id)) return { refused: "already friends" };
+    if (mine.length >= MOST_FRIENDS) return { refused: "too many friends" };
+    try {
+        server.AddFriend({ PlayFabId: currentPlayerId, FriendPlayFabId: id });
+    } catch (e) {
+        return { refused: "no such player" };
+    }
+    // Added each other: both see each other's private rooms.
+    if (hasFriend(friendsOf(id), currentPlayerId)) {
+        server.SetFriendTags({ PlayFabId: currentPlayerId, FriendPlayFabId: id, Tags: ["mutual"] });
+        server.SetFriendTags({ PlayFabId: id, FriendPlayFabId: currentPlayerId, Tags: ["mutual"] });
+    }
+    return { refused: "" };
+};
+
+handlers.RemoveFriend = function (args, context) {
+    var id = String(args && args.id || "").toUpperCase();
+    if (!isPlayerId(id)) return { refused: "no such player" };
+    var f = hasFriend(friendsOf(currentPlayerId), id);
+    if (!f) return { refused: "not friends" };
+    server.RemoveFriend({ PlayFabId: currentPlayerId, FriendPlayFabId: id });
+    if ((f.Tags || []).indexOf("mutual") >= 0) {
+        server.SetFriendTags({ PlayFabId: id, FriendPlayFabId: currentPlayerId, Tags: [] });
+    }
+    return { refused: "" };
+};
