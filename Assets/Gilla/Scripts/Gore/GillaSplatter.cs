@@ -381,7 +381,8 @@ public class GillaSplatter : MonoBehaviour
     }
 
     // Under water: a cave's water (GillaCaveWater) or a splash pool (GillaSplashPool).
-    private static bool InWater(Vector3 at)
+    // Redux: public, for the voice effects (GillaVoiceFx).
+    public static bool InWater(Vector3 at)
     {
         List<GillaSplashPool> pools = GillaSplashPool.All;
         for (int i = 0; i < pools.Count; i++)

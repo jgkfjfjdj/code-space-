@@ -11,6 +11,7 @@
 //  - it notices when voice is stuck outside the room for long and starts it over (StuckRestarts).
 //  - every remote voice it hears is kept a minute for voice reports (Recall: GillaVoiceRecall.Listen,
 //    in memory only).
+//  - Redux: every remote voice it links gets the proximity voice effects (GillaVoiceFx).
 using System.Collections;
 using System.Collections.Generic;
 using Fusion;
@@ -88,6 +89,7 @@ public class GillaVoiceClient : FusionVoiceClient
         if (speaker == null || linked.Contains(speaker)) return;
         linked.Add(speaker);
         Loudness(speaker);
+        GillaVoiceFx.On(speaker.gameObject);   // Redux: proximity voice effects
     }
 
     // The voice player's user id, as the voice room publishes it ("" when unknown).

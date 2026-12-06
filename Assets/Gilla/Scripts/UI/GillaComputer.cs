@@ -17,7 +17,7 @@ public partial class GillaComputer : MonoBehaviour
     public const int CodePage = 0;
     public const int ColorPage = 1;
     public const int SettingsPage = 2;
-    private static readonly string[] PageNames = new[] { "CODE", "COLOR", "SETTINGS", "PARTY", "AUDIO", "MODES", "PETS", "UPGRADE" };   // Redux: MODES, PETS, UPGRADE (UI/Fork)
+    private static readonly string[] PageNames = new[] { "CODE", "COLOR", "SETTINGS", "PARTY", "AUDIO", "MODES", "PETS", "UPGRADE", "TRADE" };   // Redux: MODES, PETS, UPGRADE, TRADE (UI/Fork)
     private const int W = 320;
     private const int H = 240;
     private const int MaxCode = 8;
@@ -205,6 +205,7 @@ public partial class GillaComputer : MonoBehaviour
         else if (page == ModesPage) ModesKey(id, digit);   // Redux
         else if (page == PetsPage) PetsKey(id, digit);   // Redux
         else if (page == UpgradesPage) UpgradesKey(id, digit);   // Redux
+        else if (page == TradePage) TradeKey(id, digit);   // Redux
         else
         {
             SettingsKey(id, digit);
@@ -397,7 +398,7 @@ public partial class GillaComputer : MonoBehaviour
             NetworkBootstrap.PlayerId, kind, room, "|",
             boot != null ? boot.WaitingCode : "", "|",
             SettingsState(), "|", boot != null ? boot.OfflineWhy : "", "|",
-            PartyState(), "|", PetsState(), "|", UpgradesState()   // Redux: PETS, UPGRADE
+            PartyState(), "|", PetsState(), "|", UpgradesState(), "|", TradeState()   // Redux: PETS, UPGRADE, TRADE
         });
         if (!force && state == shown && tex != null)
         {
@@ -437,7 +438,7 @@ public partial class GillaComputer : MonoBehaviour
             }
             ScreenFont.Style style = i == page ? selected : new ScreenFont.Style { scale = 1, slant = 0f, colours = Dim };
             Line(text, 16, y, PageNames[i], style, false);
-            y += 12;   // Redux: 12 (was 14), so eight pages fit
+            y += 11;   // Redux: 11 (was 14), so nine pages fit
         }
         Fill(76, 40, 1, 104, Divider);
         ScreenFont.Style hint = new ScreenFont.Style { bold = true, scale = 1, slant = 0.3f, colours = Orange };
@@ -454,6 +455,7 @@ public partial class GillaComputer : MonoBehaviour
         else if (page == ModesPage) DrawModes(hint);   // Redux
         else if (page == PetsPage) DrawPets(hint);   // Redux
         else if (page == UpgradesPage) DrawUpgrades(hint);   // Redux
+        else if (page == TradePage) DrawTrade(hint);   // Redux
         else
         {
             DrawSettings(hint);

@@ -9,7 +9,8 @@ public partial class GillaComputer
 {
     public const int AudioPage = 4;
     private const int VoiceAudioRow = 3;
-    private static readonly string[] AudioNames = { "SOUNDS", "MUSIC", "AMBIENCE", "VOICES" };
+    private const int VoiceFxRow = 4;     // Redux: how strong the proximity voice effects are (GillaVoiceFx)
+    private static readonly string[] AudioNames = { "SOUNDS", "MUSIC", "AMBIENCE", "VOICES", "VOICE FX" };   // Redux: VOICE FX
     private static int audioRow;
 
     private static void AudioKey(string id, bool digit)
@@ -36,6 +37,11 @@ public partial class GillaComputer
             most = GillaVoiceVolume.Most;
             return GillaVoiceVolume.Percent;
         }
+        if (row == VoiceFxRow)
+        {
+            most = 100;
+            return GillaVoiceFx.Percent;
+        }
         most = GillaAudioVolume.Most;
         return GillaAudioVolume.Get((GillaAudioVolume.Kind)row);
     }
@@ -45,6 +51,11 @@ public partial class GillaComputer
         if (row == VoiceAudioRow)
         {
             GillaVoiceVolume.Percent = Mathf.Clamp(value, GillaVoiceVolume.Least, GillaVoiceVolume.Most);
+            return;
+        }
+        if (row == VoiceFxRow)
+        {
+            GillaVoiceFx.Percent = value;
             return;
         }
         GillaAudioVolume.Set((GillaAudioVolume.Kind)row, value);
@@ -73,6 +84,6 @@ public partial class GillaComputer
         setting = keep;
         ArrowsLine(160, 172, "QUIETER / LOUDER", hint);
         Line(text, 160, 181, "ENTER: NEXT, [<]: BACK. 0-9 SETS IT", hint, true);
-        Line(text, 160, 190, "VOICES GO UP TO 200%", hint, true);
+        Line(text, 160, 190, "VOICES TO 200%. FX: ECHO, WATER, WALLS", hint, true);
     }
 }

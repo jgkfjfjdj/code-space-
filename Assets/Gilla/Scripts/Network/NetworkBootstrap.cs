@@ -31,16 +31,17 @@ public partial class NetworkBootstrap : MonoBehaviour
         HideSeek = 5,   // Redux: HIDE AND SEEK in the dark (GillaHideSeek), played in the base
         Freeze = 6,     // Redux: FREEZE TAG (GillaFreezeTag), played in the base
         Rush = 7,       // Redux: MINING RUSH (GillaMiningRush), played in the base's cave
-        Pvp = 8         // Redux: GUN PVP (GillaGunPvp), played in the base
+        Pvp = 8,        // Redux: GUN PVP (GillaGunPvp), played in the base
+        Lava = 9        // Redux: LAVA RISE (GillaLavaRise), played in the base
     }
 
     // Redux: the highest Lobby (a room or a friend's word naming a higher one is from a newer build).
-    public const Lobby LastLobby = Lobby.Pvp;
+    public const Lobby LastLobby = Lobby.Lava;
 
     // Redux: the lobbies played in the base (the regular map): no teleport between them.
     public static bool InBase(Lobby kind)
     {
-        return kind == Lobby.Regular || kind == Lobby.Potato || kind == Lobby.HideSeek || kind == Lobby.Freeze || kind == Lobby.Rush || kind == Lobby.Pvp;
+        return kind == Lobby.Regular || kind == Lobby.Potato || kind == Lobby.HideSeek || kind == Lobby.Freeze || kind == Lobby.Rush || kind == Lobby.Pvp || kind == Lobby.Lava;
     }
 
     // Why a join was asked for.
@@ -55,10 +56,10 @@ public partial class NetworkBootstrap : MonoBehaviour
     public NetworkObject apePrefab;
     [Tooltip("What every room's name starts with: this, the version, the kind of lobby and the code.")]
     public string roomName = "Gilla";
-    // Redux: 74 for this fork's additions to NetworkApe (emotes, Hot Potato, high fives, Hide and
-    // Seek, Freeze Tag, Mining Rush, fishing rods, pets, gun PvP); builds with other networked state can't share a room. The game
+    // Redux: 75 for this fork's additions to NetworkApe (emotes, Hot Potato, high fives, Hide and
+    // Seek, Freeze Tag, Mining Rush, fishing rods, pets, gun PvP, Lava Rise, trading); builds with other networked state can't share a room. The game
     // itself is 70's (481502).
-    public const int NetVersion = 74;
+    public const int NetVersion = 75;
     public const int PublicCodeLength = 5;
     public const string CodeChars = "BCDFGHJKLMNPQRSTVWXZ23456789";
     public static int TestRoomSize;
@@ -131,6 +132,7 @@ public partial class NetworkBootstrap : MonoBehaviour
         if (kind == Lobby.Freeze) return "FREEZE";
         if (kind == Lobby.Rush) return "RUSH";
         if (kind == Lobby.Pvp) return "PVP";
+        if (kind == Lobby.Lava) return "LAVA";
         return "";
     }
 
@@ -144,6 +146,7 @@ public partial class NetworkBootstrap : MonoBehaviour
         if (code == "FREEZE") return Lobby.Freeze;
         if (code == "RUSH") return Lobby.Rush;
         if (code == "PVP") return Lobby.Pvp;
+        if (code == "LAVA") return Lobby.Lava;
         return Lobby.Regular;
     }
 
@@ -195,6 +198,7 @@ public partial class NetworkBootstrap : MonoBehaviour
         if (kind == Lobby.Freeze) return "FREEZE TAG";
         if (kind == Lobby.Rush) return "MINING RUSH";
         if (kind == Lobby.Pvp) return "GUN PVP";
+        if (kind == Lobby.Lava) return "LAVA RISE";
         return "REGULAR";
     }
 

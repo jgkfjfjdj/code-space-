@@ -29,14 +29,20 @@ star [Tdiz's repository](https://github.com/Tdiz-1/Gilla-Project-Open-Source) an
 | Mining upgrades | Bought with bolts on the computer's UPGRADE page, five levels each: POWER (+25% pick damage a level, capped at the ore field's 24 a hit), FORTUNE (+10% bolts a level for ore and crystal you recycle), HASTE (-10% wait between strikes a level) | `Mining/Fork/GillaMiningUpgrades.cs`, `UI/Fork/GillaComputer.Upgrades.cs` (hooked into `Mining/GillaMinePick.cs` and `Items/GillaRecycler.Tally.cs`) |
 | Gun PvP | A lobby of its own (room `PVP`), played in the base, ported from Keo's "GunPVP Minimal" v1.3 (a PUN package) to Fusion: everyone holds a gun; the right trigger fires a hitscan shot (walls stop it). 100 health, 25 a body hit, 40 a head shot; at none you're sent back to the spawn. Health bars over heads and on your left hand, a kill feed, kills and deaths per player, health back after 5 s out of the fight, 3 s of protection after respawning, and a safe zone round the spawn where nobody can shoot or be shot. The shot player's own game checks each hit | `Modes/Fork/GillaGunPvp.cs`, `Network/Fork/NetworkApe.GunPvp.cs`, `Camera/Fork/KillCam.Home.cs` |
 | Anti-cheat | The game's own (no paid service): mod loaders (MelonLoader, BepInEx, Harmony...), hooking tools (Frida, Xposed, LSPosed...), debuggers and GameGuardian-style tracing, re-signed / modded APKs, builds changed after they were made, memory editing of coins and bolts (kept masked: `GillaSecureInt`), speed hacks and rooted devices. Each finding goes to the `cheatReport` CloudScript, which posts it to your Discord webhook and counts strikes; a mod loader, hooking tool, debugger or re-signed APK also closes the game. Banning is off until you turn it on (below) | `Backend/Fork/GillaAntiCheat.cs`, `Backend/Fork/GillaSecureInt.cs`, `PlayFab/CloudScript/gilla_cloudscript.js` (`cheatReport`) |
-| MODES page | A new page on the computer: 1-6 joins a public Regular, Hot Potato, Hide and Seek, Freeze Tag, Mining Rush or Gun PvP room | `UI/Fork/GillaComputer.Modes.cs` |
+| Lava Rise | A lobby of its own (room `LAVA`), played in the base: after a 10 s countdown, glowing lava starts below everyone, stays still for 10 s, then rises faster and faster. Head under the lava and you're out (you watch the rest). Last one up wins 150 coins; if the 5 minutes run out first, everyone still up gets 75. Players who join after the first few seconds watch until the next round | `Modes/Fork/GillaLavaRise.cs`, `Network/Fork/NetworkApe.LavaRise.cs` |
+| Proximity voice effects | What you hear of others' voices changes with where they are: muffled when they or you are under water, a little muffled through walls and round corners, and an echo when they're closed in by rock (a short slap in a tunnel, a longer echo in a big cave). How strong: the computer's AUDIO page, VOICE FX (0-100%, kept on the device) | `Voice/Fork/GillaVoiceFx.cs` (put on each voice by `Voice/GillaVoiceClient.cs`) |
+| Player trading | The computer's TRADE page: pick a player within 6 m (1-6); when they pick you too the trade opens. Put in stash things and pets (1-7, BACK takes the last one out), ENTER agrees; when both agree to the same offers, each game hands over its own side. Changing an offer drops both agreements; walking away or leaving calls it off. Coins and bolts can't be traded | `Items/Fork/GillaTrade.cs`, `Network/Fork/NetworkApe.Trade.cs`, `UI/Fork/GillaComputer.Trade.cs` (and `Grant` / `Revoke` in `Player/Fork/GillaPets.cs`) |
+| MODES page | A new page on the computer: 1-7 joins a public Regular, Hot Potato, Hide and Seek, Freeze Tag, Mining Rush, Gun PvP or Lava Rise room | `UI/Fork/GillaComputer.Modes.cs` |
 | Owner menu panel | On a headset, the owner menu floats in front of you and is used with a right-hand pointer | `ModMenu/Fork/ModMenu.Panel.cs` |
 | More daily quests | Six new quests (below) | `GillaQuests.cs` |
 
 They set themselves up at runtime: no scene changes are needed. Pets owned and mining upgrade levels are kept on the device (PlayerPrefs), not in the PlayFab catalog; their prices are taken from your coins / bolts like other purchases. Hot Potato, Hide and Seek, Freeze
-Tag, Mining Rush and Gun PvP are joined from the computer's MODES page (or a mode button whose Room is
-`POTATO`, `HIDESEEK`, `FREEZE`, `RUSH` or `PVP`). `NetworkBootstrap.NetVersion` is 74, so these builds
+Tag, Mining Rush, Gun PvP and Lava Rise are joined from the computer's MODES page (or a mode button whose Room is
+`POTATO`, `HIDESEEK`, `FREEZE`, `RUSH`, `PVP` or `LAVA`). `NetworkBootstrap.NetVersion` is 75, so these builds
 don't share rooms with builds without the additions. Infection, friends and parties aren't in this list: the base game has its own.
+Trades aren't checked by a server: each game hands over its own side once both have agreed to the same
+offers (the stash is saved to the device and the PlayFab account, pets to the device), so a modded game
+could keep its side.
 
 ### Controls added
 
@@ -49,13 +55,15 @@ don't share rooms with builds without the additions. Infection, friends and part
 | Thaw a frozen player (Freeze Tag) | High-five them while you're running | - |
 | Sandbox spawn tablet | Click the right stick (as an ape, in the SANDBOX); poke a row with your right hand | Tab; click a row |
 | Owner menu (panel) | Y opens or closes it; point with your right hand, pull the right trigger | M (as before) |
-| Change mode | Computer: MODES page, 1-6 | Same |
+| Change mode | Computer: MODES page, 1-7 | Same |
 | Fire (Gun PvP) | Right trigger, aiming with your right hand | V, aiming where you look |
 | Fishing rod out / away | Click the right stick (outside the SANDBOX and GUN PVP) | G |
 | Cast | Hold the right trigger, swing the rod, let go | C |
 | Hook a bite / reel in | Yank the rod, or pull the right trigger | C |
 | Buy / put out a pet | Computer: PETS page, 1-6 (OPTION 1 puts it away) | Same |
 | Buy a mining upgrade | Computer: UPGRADE page, 1-3 | Same |
+| Trade | Computer: TRADE page: 1-6 picks a player; then 1-7 puts a thing in, BACK takes it out, ENTER agrees, OPTION 1 calls it off | Same |
+| Voice effects strength | Computer: AUDIO page, VOICE FX row | Same |
 
 ### New daily quests
 

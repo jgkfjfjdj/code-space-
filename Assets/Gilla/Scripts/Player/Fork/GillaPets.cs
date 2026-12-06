@@ -60,6 +60,24 @@ public class GillaPets : MonoBehaviour
         PlayerPrefs.Save();
     }
 
+    // Trading (GillaTrade): a pet given to you, or given away (put away first if it's out).
+    public static bool Grant(int kind)
+    {
+        if (kind <= 0 || kind >= Pets.Length || Owns(kind)) return false;
+        PlayerPrefs.SetInt(OwnedKey, PlayerPrefs.GetInt(OwnedKey, 0) | (1 << kind));
+        PlayerPrefs.Save();
+        return true;
+    }
+
+    public static bool Revoke(int kind)
+    {
+        if (!Owns(kind)) return false;
+        if (Out == kind) PutOut(0);
+        PlayerPrefs.SetInt(OwnedKey, PlayerPrefs.GetInt(OwnedKey, 0) & ~(1 << kind));
+        PlayerPrefs.Save();
+        return true;
+    }
+
     // Press a pet's number: buy it if you can (and put it out), put it out if you own it, away if it's out.
     public static string Choose(int kind)
     {
