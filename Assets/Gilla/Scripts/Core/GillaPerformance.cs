@@ -88,8 +88,15 @@ public class GillaPerformance : MonoBehaviour
         SubsystemManager.GetSubsystems<XRDisplaySubsystem>(displays);
         foreach (XRDisplaySubsystem display in displays)
         {
+#if UNITY_6000_0_OR_NEWER
             display.foveatedRenderingFlags = (XRDisplaySubsystem.FoveatedRenderingFlags)0;
             display.foveatedRenderingLevel = level;
+#else
+            // Unity 2022.3 has no XRDisplaySubsystem foveation API (it came with the SRP foveation
+            // work in later versions), so foveation there is whatever the OpenXR / Meta settings give.
+            _ = display;
+            _ = level;
+#endif
         }
     }
 

@@ -187,7 +187,7 @@ public partial class GillaCorpse
                 pinned.Add((rbs[i], rbs[i].isKinematic));
                 if (!rbs[i].isKinematic)
                 {
-                    rbs[i].linearVelocity = Vector3.zero;
+                    rbs[i].velocity = Vector3.zero;
                     rbs[i].angularVelocity = Vector3.zero;
                 }
                 rbs[i].isKinematic = true;
@@ -414,7 +414,7 @@ public partial class GillaCorpse
             rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             rb.maxDepenetrationVelocity = 3f;
             Vector3 vel = velocity - outOfDoor * into;
-            rb.linearVelocity = vel;
+            rb.velocity = vel;
             rb.angularVelocity = WorldWay(along.n) * Random.Range(-0.6f, 0.6f) + Random.insideUnitSphere * 0.4f;
             IgnoreYou(half.box);
             half.Ragdoll(rb, vel);
@@ -655,7 +655,7 @@ public partial class GillaCorpse
         rb.mass = 0.4f;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-        rb.linearVelocity = Vector3.ClampMagnitude(velocity, 8f);
+        rb.velocity = Vector3.ClampMagnitude(velocity, 8f);
         rb.angularVelocity = Random.insideUnitSphere * 6f;
         GillaDoor.OutOfSlabs(worn, b, rb);
     }
@@ -919,7 +919,7 @@ public partial class GillaCorpse
         Rigidbody rb = piece.GetComponent<Rigidbody>();
         if (rb != null)
         {
-            rb.linearVelocity = c.GoingNow + outWay * 1.2f + Vector3.up * 0.6f;
+            rb.velocity = c.GoingNow + outWay * 1.2f + Vector3.up * 0.6f;
         }
         c.Keep(i, piece);
         TornPiece tp = piece.GetComponent<TornPiece>();

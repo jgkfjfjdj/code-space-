@@ -561,7 +561,7 @@ public partial class GillaCorpse
         rb.position = at;
         rb.rotation = rot;
         rb.isKinematic = false;
-        rb.linearVelocity = velocity;
+        rb.velocity = velocity;
         rb.angularVelocity = spin;
         rb.WakeUp();
     }

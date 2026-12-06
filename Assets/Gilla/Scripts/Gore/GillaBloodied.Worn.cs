@@ -9,6 +9,16 @@ using UnityEngine.Rendering;
 
 public partial class GillaBloodied
 {
+    // Mesh.bindposeCount is Unity 2023.1+; Unity 2022.3 only has the bindposes array (a copy).
+    public static int BindposeCount(Mesh mesh)
+    {
+#if UNITY_6000_0_OR_NEWER
+        return mesh.bindposeCount;
+#else
+        return mesh.bindposes.Length;
+#endif
+    }
+
     private const int MostWorn = 8;   // worn renderers painted per job
     private CosmeticWearer wearer;
     // The painting copy's sheets for what it wears (key: the item and its renderer, by name).
@@ -163,7 +173,7 @@ public partial class GillaBloodied
         if (smr != null)
         {
             Transform[] bones = smr.bones;
-            if (bones == null || bones.Length == 0 || bones.Length != mesh.bindposeCount
+            if (bones == null || bones.Length == 0 || bones.Length != BindposeCount(mesh)
                 || !mesh.HasVertexAttribute(VertexAttribute.BlendIndices))
             {
                 return null;

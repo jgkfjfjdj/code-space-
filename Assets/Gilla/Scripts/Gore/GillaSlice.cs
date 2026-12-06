@@ -414,7 +414,7 @@ public static class GillaSlice
         {
             rb.position = at;
             rb.rotation = rot;
-            rb.linearVelocity = velocity;
+            rb.velocity = velocity;
             rb.angularVelocity = spin;
         }
     }
@@ -670,7 +670,7 @@ public static class GillaSlice
         Cap(segments, p, n, out capAt, out capTris, out capLip);
         Rigidbody rb = piece.GetComponent<Rigidbody>();
         float mass = rb != null ? rb.mass : 1f;
-        Vector3 going = rb != null ? rb.linearVelocity : Vector3.zero;
+        Vector3 going = rb != null ? rb.velocity : Vector3.zero;
         Vector3 spin = rb != null ? rb.angularVelocity : Vector3.zero;
         Bounds whole = Whole(sources);
         float volume = Mathf.Max(WholeVolume(plus, whole) + WholeVolume(minus, whole), 1e-6f);
@@ -1282,7 +1282,7 @@ public static class GillaSlice
         Rigidbody rb = go.AddComponent<Rigidbody>();
         rb.mass = Mathf.Max(mass, 0.05f);
         rb.interpolation = RigidbodyInterpolation.Interpolate;
-        rb.linearVelocity = going;
+        rb.velocity = going;
         rb.angularVelocity = spin;
         go.AddComponent<GillaSliceMade>().mesh = mesh;
         TornPiece tp = go.AddComponent<TornPiece>();

@@ -134,7 +134,7 @@ public partial class GillaCorpse : MonoBehaviour
         {
             return;
         }
-        rb.linearVelocity = Vector3.zero;
+        rb.velocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         if (p == 0)
         {

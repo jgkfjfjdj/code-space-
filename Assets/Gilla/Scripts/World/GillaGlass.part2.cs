@@ -113,7 +113,7 @@ public partial class GillaGlass : MonoBehaviour
         float near = 1f / (dist + dist + 1f);
         a1 = (near + 0.5f) * a1;
         a3 = (near + 0.4f) * a3;
-        rb.linearVelocity = push * a1 + dir * a2 + side * a3 + jitter * 0.25f;
+        rb.velocity = push * a1 + dir * a2 + side * a3 + jitter * 0.25f;
         s.body.angularVelocity = UnityEngine.Random.insideUnitSphere * 12f;
     }
 
@@ -140,8 +140,8 @@ public partial class GillaGlass : MonoBehaviour
                 box.excludeLayers = notShards;
                 Rigidbody rb = go.AddComponent<Rigidbody>();
                 rb.mass = 0.2f;
-                rb.linearDamping = 0.05f;
-                rb.angularDamping = 0.05f;
+                rb.drag = 0.05f;
+                rb.angularDrag = 0.05f;
                 rb.interpolation = RigidbodyInterpolation.Interpolate;
                 rb.excludeLayers = notShards;
                 Shard shard = new Shard();

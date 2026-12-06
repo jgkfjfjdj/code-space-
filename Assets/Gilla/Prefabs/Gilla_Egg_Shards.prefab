@@ -247,15 +247,15 @@ BoxCollider:
   m_Center: {x: -0.000385575, y: 0.0016006082, z: -0.001088337}
 --- !u!54 &54589667821646929
 Rigidbody:
-  serializedVersion: 5
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1730242686860875}
   m_Mass: 0.02
-  m_LinearDamping: 0.1
-  m_AngularDamping: 0.4
+  m_Drag: 0.1
+  m_AngularDrag: 0.4
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -368,15 +368,15 @@ BoxCollider:
   m_Center: {x: 0.004857707, y: 0.0034790598, z: 0.0021331161}
 --- !u!54 &54977153420339851
 Rigidbody:
-  serializedVersion: 5
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1724804207875695}
   m_Mass: 0.02
-  m_LinearDamping: 0.1
-  m_AngularDamping: 0.4
+  m_Drag: 0.1
+  m_AngularDrag: 0.4
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -489,15 +489,15 @@ BoxCollider:
   m_Center: {x: -0.005492679, y: 0.00080875494, z: 0.0005180817}
 --- !u!54 &54470112387431263
 Rigidbody:
-  serializedVersion: 5
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1618682377417806}
   m_Mass: 0.02
-  m_LinearDamping: 0.1
-  m_AngularDamping: 0.4
+  m_Drag: 0.1
+  m_AngularDrag: 0.4
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -610,15 +610,15 @@ BoxCollider:
   m_Center: {x: 0.0007504951, y: -0.0005257372, z: 0.0023604068}
 --- !u!54 &54302127217294661
 Rigidbody:
-  serializedVersion: 5
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1703437598541787}
   m_Mass: 0.02
-  m_LinearDamping: 0.1
-  m_AngularDamping: 0.4
+  m_Drag: 0.1
+  m_AngularDrag: 0.4
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -731,15 +731,15 @@ BoxCollider:
   m_Center: {x: -0.0031911628, y: 0.0008780062, z: -0.0015293425}
 --- !u!54 &54918264173551851
 Rigidbody:
-  serializedVersion: 5
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1884547391421755}
   m_Mass: 0.02
-  m_LinearDamping: 0.1
-  m_AngularDamping: 0.4
+  m_Drag: 0.1
+  m_AngularDrag: 0.4
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}

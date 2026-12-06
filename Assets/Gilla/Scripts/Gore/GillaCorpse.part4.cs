@@ -132,7 +132,7 @@ public partial class GillaCorpse : MonoBehaviour
             rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             rb.maxDepenetrationVelocity = 3f;
             Vector3 vel = velocity - outOfDoor * into;
-            rb.linearVelocity = vel;
+            rb.velocity = vel;
             Vector3 forward = go.transform.forward;
             Vector3 rightV = go.transform.right;
             rb.angularVelocity = forward * (float)sign * 2.5f + rightV * UnityEngine.Random.Range(-1f, 1f);

@@ -514,7 +514,7 @@ public partial class GillaWounds
         rb.mass = part == ApePart.Head ? 3f : 2f;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-        rb.linearVelocity = impulse;
+        rb.velocity = impulse;
         rb.angularVelocity = Random.insideUnitSphere * 3f;
         TornPiece tp = go.AddComponent<TornPiece>();
         tp.dropSounds = dropSounds;

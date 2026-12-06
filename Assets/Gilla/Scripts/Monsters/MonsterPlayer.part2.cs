@@ -88,7 +88,7 @@ public partial class MonsterPlayer : MonoBehaviour
         {
             interp = body.interpolation;
             body.interpolation = RigidbodyInterpolation.None;
-            body.linearVelocity = Vector3.zero;
+            body.velocity = Vector3.zero;
             body.isKinematic = true;
         }
         else
@@ -152,7 +152,7 @@ public partial class MonsterPlayer : MonoBehaviour
                 if (body != null)
                 {
                     body.position = transform.position;
-                    body.linearVelocity = Vector3.zero;
+                    body.velocity = Vector3.zero;
                 }
                 Physics.SyncTransforms();
                 locomotion.InitializeValues();
@@ -238,7 +238,7 @@ public partial class MonsterPlayer : MonoBehaviour
         if (body != null)
         {
             body.position = transform.position;
-            body.linearVelocity = Vector3.zero;
+            body.velocity = Vector3.zero;
         }
         Physics.SyncTransforms();
         if (locomotion == null)
@@ -358,7 +358,7 @@ public partial class MonsterPlayer : MonoBehaviour
                 body.position = snaredAt;
                 if (!body.isKinematic)
                 {
-                    body.linearVelocity = Vector3.zero;
+                    body.velocity = Vector3.zero;
                 }
             }
             if (struggleBuzz <= Time.time)

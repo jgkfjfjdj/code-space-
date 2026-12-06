@@ -259,7 +259,7 @@ public partial class GillaRecycler
 		{
 			if (!bodies[i].isKinematic)
 			{
-				bodies[i].linearVelocity = Vector3.zero;
+				bodies[i].velocity = Vector3.zero;
 				bodies[i].angularVelocity = Vector3.zero;
 			}
 			bodies[i].isKinematic = true;

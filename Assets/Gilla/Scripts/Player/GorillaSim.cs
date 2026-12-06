@@ -339,7 +339,7 @@ public class GorillaSim : MonoBehaviour
             isFlying = !isFlying;
             if (isFlying)
             {
-                playerRigidbody.linearVelocity = Vector3.zero;   // before going kinematic (no velocity on a kinematic body)
+                playerRigidbody.velocity = Vector3.zero;   // before going kinematic (no velocity on a kinematic body)
                 playerRigidbody.isKinematic = true;
                 playerRigidbody.useGravity = false;
                 currentFlyVelocity = Vector3.zero;

@@ -149,7 +149,7 @@ public partial class GillaItem : MonoBehaviour
 				{
 					return true;
 				}
-				return Body.linearVelocity.sqrMagnitude < 0.01f;
+				return Body.velocity.sqrMagnitude < 0.01f;
 			}
 			return false;
 		}
@@ -301,7 +301,7 @@ public partial class GillaItem : MonoBehaviour
 		throwWaits = false;
 		Body.isKinematic = false;
 		Body.interpolation = RigidbodyInterpolation.Interpolate;
-		Body.linearVelocity = velocity;
+		Body.velocity = velocity;
 		Body.angularVelocity = spin;
 		Body.WakeUp();
 	}

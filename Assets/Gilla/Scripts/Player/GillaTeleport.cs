@@ -37,7 +37,7 @@ public static class GillaTeleport
         if (root.TryGetComponent<Rigidbody>(out body))
         {
             body.position = root.position;
-            body.linearVelocity = Vector3.zero;
+            body.velocity = Vector3.zero;
         }
         player.InitializeValues();
         return true;

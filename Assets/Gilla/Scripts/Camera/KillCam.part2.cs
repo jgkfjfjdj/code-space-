@@ -259,7 +259,7 @@ public partial class KillCam : MonoBehaviour
             body.isKinematic = false;
             body.position = pos;
             body.rotation = rot;
-            body.linearVelocity = velocity;
+            body.velocity = velocity;
             body.angularVelocity = Vector3.zero;
             restoreInterp = true;
         }

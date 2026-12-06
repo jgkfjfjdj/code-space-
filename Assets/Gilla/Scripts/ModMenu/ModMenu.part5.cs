@@ -252,14 +252,14 @@ public partial class ModMenu : MonoBehaviour
         if (free && flyBtn)
         {
             SetFloating(true);
-            body.linearVelocity = fwd;
+            body.velocity = fwd;
             return;
         }
         bool hold = noclip || hover;
         SetFloating(hold && free);
         if (hold && free)
         {
-            body.linearVelocity = Vector3.MoveTowards(body.linearVelocity, Vector3.zero, dt * 25f);
+            body.velocity = Vector3.MoveTowards(body.velocity, Vector3.zero, dt * 25f);
             return;
         }
         if (gravityNow != 3 || !free)
@@ -271,8 +271,8 @@ public partial class ModMenu : MonoBehaviour
         {
             return;
         }
-        Vector3 vel = body.linearVelocity;
-        body.linearVelocity = Vector3.MoveTowards(vel, Vector3.zero /* ? */, dt * 25f);
+        Vector3 vel = body.velocity;
+        body.velocity = Vector3.MoveTowards(vel, Vector3.zero /* ? */, dt * 25f);
     }
 
     private void RigChanging()
@@ -392,7 +392,7 @@ public partial class ModMenu : MonoBehaviour
             {
                 return;
             }
-            body.linearVelocity = Vector3.zero;
+            body.velocity = Vector3.zero;
         }
         else
         {
@@ -471,7 +471,7 @@ public partial class ModMenu : MonoBehaviour
             body.position = transform.position;
             if (!body.isKinematic)
             {
-                body.linearVelocity = Vector3.zero;
+                body.velocity = Vector3.zero;
                 body.angularVelocity = Vector3.zero;
             }
         }
@@ -495,7 +495,7 @@ public partial class ModMenu : MonoBehaviour
             body.rotation = spawnRot;
             if (!body.isKinematic)
             {
-                body.linearVelocity = Vector3.zero;
+                body.velocity = Vector3.zero;
                 body.angularVelocity = Vector3.zero;
             }
         }

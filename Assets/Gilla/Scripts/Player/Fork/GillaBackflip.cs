@@ -226,7 +226,7 @@ public class GillaBackflip : MonoBehaviour
         flipping = true;
 
         float size = Mathf.Sqrt(Mathf.Max(transform.lossyScale.y, 0.01f));
-        Vector3 moving = body != null ? body.linearVelocity : Vector3.zero;
+        Vector3 moving = body != null ? body.velocity : Vector3.zero;
         Vector3 along = Vector3.ProjectOnPlane(moving, Vector3.up) * keepSpeed;
         Vector3 launch = along + Vector3.up * hop * size;
         if (flipDesk)
@@ -234,7 +234,7 @@ public class GillaBackflip : MonoBehaviour
             // The desktop rig keeps the body's up-down speed itself (DesktopTestRig.FixedUpdate).
             if (body != null && !body.isKinematic)
             {
-                body.linearVelocity = launch;
+                body.velocity = launch;
             }
         }
         else

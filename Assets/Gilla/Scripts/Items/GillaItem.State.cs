@@ -95,7 +95,7 @@ public partial class GillaItem
 			Body.useGravity = Floats ? false : gravityWas;
 			if (Floats && !Body.isKinematic)
 			{
-				Body.linearVelocity *= 0.25f;
+				Body.velocity *= 0.25f;
 			}
 		}
 		if (Worn != Parked)
@@ -128,7 +128,7 @@ public partial class GillaItem
 			{
 				if (!Body.isKinematic)
 				{
-					Body.linearVelocity = Vector3.zero;
+					Body.velocity = Vector3.zero;
 					Body.angularVelocity = Vector3.zero;
 				}
 				Body.isKinematic = true;
@@ -201,7 +201,7 @@ public partial class GillaItem
 		{
 			return;
 		}
-		Body.linearVelocity = Vector3.zero;
+		Body.velocity = Vector3.zero;
 		Body.angularVelocity = Vector3.zero;
 		Body.Sleep();
 	}

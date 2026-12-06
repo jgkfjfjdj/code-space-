@@ -23,7 +23,7 @@ public class GillaEggMess : MonoBehaviour
 			Rigidbody rb = bodies[i];
 			Vector3 dir = (way + Random.insideUnitSphere * 0.9f).normalized;
 			float k = Random.Range(0.45f, 1.1f);
-			rb.linearVelocity = dir * speed * k;
+			rb.velocity = dir * speed * k;
 			rb.angularVelocity = Random.insideUnitSphere * 18f;
 		}
 	}

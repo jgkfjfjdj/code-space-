@@ -242,14 +242,14 @@ public partial class ModMenu : MonoBehaviour
         if (free && flyBtn)
         {
             SetFloating(true);
-            body.linearVelocity = fwd;
+            body.velocity = fwd;
             return;
         }
         bool hold = (noclip || hover) && free;
         SetFloating(hold);
         if (hold)
         {
-            body.linearVelocity = Vector3.MoveTowards(body.linearVelocity, Vector3.zero, dt * 25f);
+            body.velocity = Vector3.MoveTowards(body.velocity, Vector3.zero, dt * 25f);
             return;
         }
         if (gravityNow != 3 || !free)
@@ -260,7 +260,7 @@ public partial class ModMenu : MonoBehaviour
         {
             return;
         }
-        body.linearVelocity = Vector3.MoveTowards(body.linearVelocity, Vector3.up /* ? */, dt * 25f);
+        body.velocity = Vector3.MoveTowards(body.velocity, Vector3.up /* ? */, dt * 25f);
     }
 
     private void HideToy(bool hide)
