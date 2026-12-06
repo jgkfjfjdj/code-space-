@@ -25,7 +25,7 @@ public static class GillaMusicTest
     {
         SessionState.SetBool(On, true);
         SessionState.SetInt(Step, 0);
-        EditorSceneManager.OpenScene("Assets/Scenes/Loading.unity");
+        EditorSceneManager.OpenScene("Assets/Gilla/Scenes/Loading.unity");
         EditorApplication.EnterPlaymode();
     }
 

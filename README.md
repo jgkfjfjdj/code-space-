@@ -24,7 +24,7 @@ A VR ape game for Quest, built in Unity with Photon Fusion and PlayFab. This is 
 
 ## $\color{#FF6A1C}{\textsf{Added in this fork}}$
 
-| Feature | What it does | Scripts |
+| Feature | What it does | Scripts (in `Assets/Gilla/Scripts/`) |
 |---------|--------------|---------|
 | Backflips | Flick the right stick down to backflip | `Player/Fork/GillaBackflip.cs` |
 | Emotes | HI!, GG, LOL, HELP! and DANCE! bubbles over your head, seen by the room | `Player/Fork/GillaEmotes.cs`, `GillaEmoteBubble.cs`, `Network/NetworkApe.Emotes.cs` |
@@ -72,7 +72,7 @@ the end of `QUEST_XP` in the CloudScript: the server pays by position in the lis
 
 1. Install Unity **6000.3.27f1**, with Android Build Support if you want to build for Quest.
 2. Clone this repo and add the folder in Unity Hub. The first import takes a while.
-3. Open `Assets/Scenes/Loading.unity` and press Play.
+3. Open `Assets/Gilla/Scenes/Loading.unity` and press Play.
 
 ## $\color{#FF6A1C}{\textsf{Online setup}}$
 
@@ -80,9 +80,9 @@ This fork already has its Photon and PlayFab IDs set. To use your own, change th
 
 | Setting | File |
 |---------|------|
-| Photon Fusion app ID | `Assets/Resources/PhotonAppSettings.asset` (`AppIdFusion`) |
-| Photon Voice app ID | `Assets/Resources/PhotonAppSettings.asset` (`AppIdVoice`) |
-| PlayFab title ID | `Assets/Resources/PlayFabSharedSettings.asset` (`TitleId`), and the copy in `Assets/PlayFabSDK/Shared/Public/Resources/` |
+| Photon Fusion app ID | `Assets/Gilla/Resources/PhotonAppSettings.asset` (`AppIdFusion`) |
+| Photon Voice app ID | `Assets/Gilla/Resources/PhotonAppSettings.asset` (`AppIdVoice`) |
+| PlayFab title ID | `Assets/Gilla/Resources/PlayFabSharedSettings.asset` (`TitleId`), and the copy in `Assets/PlayFabSDK/Shared/Public/Resources/` |
 
 Then, in PlayFab:
 
@@ -93,29 +93,41 @@ Then, in PlayFab:
 
 ```
 Assets/
-├── Scenes/                 Loading.unity (start here) and Main.unity
-├── Scripts/Assembly-CSharp/
-│   ├── Network/            Photon Fusion: joining rooms, each player's networked ape
-│   ├── Backend/            PlayFab sign-in, purchases, names and titles
-│   ├── Progression/        Daily quests, XP and levels, coins and bolts, leaderboard
-│   ├── Player/             The VR rig, hands, avatar, turning, kill cam, name tags
-│   │   └── Fork/           Backflips and emotes
-│   ├── Monsters/           Monster AI, playing as a monster, monster gore and wounds
-│   ├── Gore/               Blood, wounds, tearing off limbs, corpses, stains
-│   ├── Modes/              Be The Monster, Don't Splash, map votes, rounds
-│   │   └── Fork/           Hot Potato
-│   ├── Items/              Grabbable items: dynamite, eggs, pickaxe, bear trap, boombox
-│   ├── Shop/               Cosmetics, the cosmetic terminal, shop stands, bolt shop
-│   ├── ModMenu/            The owner/OP/size menus and who gets them
-│   ├── UI/                 HUD, toasts, pixel font, in-game computer, boards
-│   ├── World/              Doors, glass, lighting, surfaces, map areas, test dummies
-│   ├── Audio/              Music, sound effects, voice
-│   └── GorillaLocomotion/  Arm-based movement (the Player class)
-├── Shader/                 Ape fur, gore and effects shaders
-├── Resources/              Photon and PlayFab settings, loaded at runtime
-├── Photon/, PlayFabSDK/    Third-party SDKs
-└── (AnimationClip, Material, Mesh, Texture2D, ...)  Game assets, by type
-CloudScript/                PlayFab server script
+├── Gilla/                      Everything that's the game's own
+│   ├── Scenes/                 Loading.unity (start here), Main.unity and Main's baked data
+│   ├── Scripts/                All the game's code, by system:
+│   │   ├── Network/            Photon Fusion: joining rooms, each player's networked ape
+│   │   ├── Backend/            PlayFab sign-in, purchases, names and titles
+│   │   ├── Progression/        Daily quests, XP and levels, coins and bolts, leaderboard
+│   │   ├── Player/             The VR rig, hands, avatar, turning, kill cam, name tags
+│   │   │   └── Fork/           Backflips and emotes
+│   │   ├── Monsters/           Monster AI, playing as a monster, monster gore and wounds
+│   │   ├── Gore/               Blood, wounds, tearing off limbs, corpses, stains
+│   │   ├── Modes/              Be The Monster, Don't Splash, map votes, rounds
+│   │   │   └── Fork/           Hot Potato
+│   │   ├── Items/              Grabbable items: dynamite, eggs, pickaxe, bear trap, boombox
+│   │   ├── Shop/               Cosmetics, the cosmetic terminal, shop stands, bolt shop
+│   │   ├── ModMenu/            The owner/OP/size menus and who gets them
+│   │   ├── UI/                 HUD, toasts, pixel font, in-game computer, boards
+│   │   ├── World/              Doors, glass, lighting, surfaces, map areas, test dummies
+│   │   ├── Audio/              Music, sound effects, voice
+│   │   └── GorillaLocomotion/  Arm-based movement (the Player class)
+│   ├── Editor/                 Editor-only tools: build, checks, play tests, XR and Fusion setup
+│   ├── Prefabs/                Players, monsters, items and props
+│   ├── Meshes/                 Models
+│   ├── Materials/              Materials (Physics/ holds the physic material)
+│   ├── Textures/               Textures, with Cubemaps/ and Sprites/
+│   ├── Shaders/                Ape fur, gore and effects shaders (Compute/ for compute shaders)
+│   ├── Animation/              Clips/, Controllers/ and Avatars/
+│   ├── Audio/                  Sound effects and music
+│   ├── Fonts/                  Pixel fonts
+│   ├── Data/                   ScriptableObjects/ (catalogs, settings) and Text/ (font maps, update notes)
+│   ├── Resources/              Loaded by name at runtime: Photon and PlayFab settings, catalogs, gore
+│   └── Settings/               The URP volume profile
+├── Photon/                     Photon Fusion and Voice SDKs
+├── PlayFabSDK/                 PlayFab SDK
+└── XR/                         OpenXR settings (kept here, where XR setup expects them)
+CloudScript/                    PlayFab server script
 ```
 
 Most scripts are reconstructed from a built game, so many have `/* ? */` marks where the

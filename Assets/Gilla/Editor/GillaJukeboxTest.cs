@@ -24,7 +24,7 @@ public static class GillaJukeboxTest
     public static void Run()
     {
         SessionState.SetBool(On, true);
-        EditorSceneManager.OpenScene("Assets/Scenes/Loading.unity");
+        EditorSceneManager.OpenScene("Assets/Gilla/Scenes/Loading.unity");
         EditorApplication.EnterPlaymode();
     }
 

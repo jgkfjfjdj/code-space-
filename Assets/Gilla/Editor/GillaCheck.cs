@@ -10,7 +10,7 @@ public static class GillaCheck
 {
     public static void Run()
     {
-        foreach (string scenePath in new[] { "Assets/Scenes/Loading.unity", "Assets/Scenes/Main.unity" })
+        foreach (string scenePath in new[] { "Assets/Gilla/Scenes/Loading.unity", "Assets/Gilla/Scenes/Main.unity" })
         {
             var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             var all = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Transform>(true)).Select(t => t.gameObject).ToArray();

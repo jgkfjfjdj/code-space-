@@ -12,7 +12,7 @@ public static class GillaPlayTest
 
     public static void Run()
     {
-        EditorSceneManager.OpenScene("Assets/Scenes/Loading.unity");
+        EditorSceneManager.OpenScene("Assets/Gilla/Scenes/Loading.unity");
         quitAt = EditorApplication.timeSinceStartup + 150.0;
         EditorApplication.update += Tick;
         Debug.Log("[GillaPlayTest] entering Play");

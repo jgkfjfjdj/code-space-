@@ -29,7 +29,7 @@ public partial class GillaCloud : MonoBehaviour
         public bool banned;   // Redux: only set in answers to admin look-ups
     }
 
-    // Redux: the title comes from Assets/Resources/PlayFabSharedSettings.asset, not the
+    // Redux: the title comes from Assets/Gilla/Resources/PlayFabSharedSettings.asset, not the
     // original game's title, and nothing talks to the original sign-in server.
     public static string TitleId { get { return PlayFabSettings.staticSettings.TitleId; } }
     private const int SignInTimeout = 20;
@@ -78,7 +78,7 @@ public partial class GillaCloud : MonoBehaviour
         // a PlayFab title is set.
         if (string.IsNullOrEmpty(PlayFabSettings.staticSettings.TitleId))
         {
-            Debug.LogWarning("[GillaCloud] no PlayFab Title ID set (Assets/Resources/PlayFabSharedSettings): staying offline");
+            Debug.LogWarning("[GillaCloud] no PlayFab Title ID set (Assets/Gilla/Resources/PlayFabSharedSettings): staying offline");
             return;
         }
         Make();

@@ -28,7 +28,7 @@ public static class GillaPlay
         File.WriteAllText(LogPath, "");
         SessionState.SetBool(Key, true);
         string scene = Environment.GetEnvironmentVariable("GILLA_PLAY_SCENE");
-        EditorSceneManager.OpenScene(string.IsNullOrEmpty(scene) ? "Assets/Scenes/Loading.unity" : scene, OpenSceneMode.Single);
+        EditorSceneManager.OpenScene(string.IsNullOrEmpty(scene) ? "Assets/Gilla/Scenes/Loading.unity" : scene, OpenSceneMode.Single);
         Application.logMessageReceivedThreaded += OnLog;
         EditorApplication.update += Tick;
         EditorApplication.EnterPlaymode();
