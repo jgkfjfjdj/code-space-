@@ -255,7 +255,7 @@ public static class GillaPlayFabCatalogExport
     static string Readme(string version, string coin, string bolt, string path)
     {
         return "# PlayFab setup for the Gilla test project (legacy economy)\n\n" +
-               "The game reads this switch: `Assets/Resources/GillaEconomySettings.asset` (Use PlayFab Economy on = everything is bought at\n" +
+               "The game reads this switch: `Assets/Gilla/Resources/GillaEconomySettings.asset` (Use PlayFab Economy on = everything is bought at\n" +
                "these PlayFab catalog prices with virtual currency; no Meta store / SKUs; nothing free). Title ID: `Assets/PlayFabSDK/Shared/Public/Resources/PlayFabSharedSettings.asset`.\n\n" +
                "1. **Economy (Legacy) > Currencies**: add\n" +
                "   - `" + coin + "` - display name **Coins**, initial deposit **" + Coins.Starting + "** (the game's starting balance)\n" +

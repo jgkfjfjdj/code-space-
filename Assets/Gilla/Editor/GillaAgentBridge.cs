@@ -206,7 +206,7 @@ public static class GillaAgentBridge
                         break;
                     case "save":
                         Directory.CreateDirectory(Dir);
-                        File.Copy("Assets/Scenes/Main.unity", Path.Combine(Dir, "Main_backup_" + DateTime.Now.ToString("HHmmss") + ".unity"), true);
+                        File.Copy("Assets/Gilla/Scenes/Main.unity", Path.Combine(Dir, "Main_backup_" + DateTime.Now.ToString("HHmmss") + ".unity"), true);
                         Append(outFile, (EditorSceneManager.SaveOpenScenes() ? "saved" : "save failed") + "\n");
                         break;
                     case "ray":
