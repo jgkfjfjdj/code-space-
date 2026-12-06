@@ -45,6 +45,7 @@ This is a hobby project, so it's not perfect. Some textures and shaders are appr
 - $\color{#FF6A1C}{\textsf{Emotes}}$: click the left stick for HI!, or hold it and push for GG, LOL, HELP! or DANCE! (keys 1-5 on desktop). `GillaEmotes.cs`, `GillaEmoteBubble.cs`, `NetworkApe.Emotes.cs`
 - $\color{#FF6A1C}{\textsf{Hot Potato}}$, a lobby of its own (room code `POTATO`): pass the fused potato by touch, last one standing wins. `GillaHotPotato.cs`, `NetworkApe.HotPotato.cs`, `NetworkBootstrap.cs`
 - $\color{#FF6A1C}{\textsf{PlayFab CloudScript}}$ for the game's server calls (coins, shop, quests, add-ons, admin). `CloudScript/gilla-cloudscript.js`
+- $\color{#FF6A1C}{\textsf{Owner menu panel}}$: press Y to bring the owner menu up in front of you (Y again puts it away); point with your right hand and pull the trigger to press. `ModMenu.Panel.cs`
 
 These set themselves up at runtime. To reach Hot Potato, duplicate a mode button (`GillaModeButton`) in `Main.unity` and set its Room to `POTATO`. `NetVersion` is 40, so these builds don't share rooms with older ones.
 

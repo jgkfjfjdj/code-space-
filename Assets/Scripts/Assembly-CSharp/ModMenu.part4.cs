@@ -136,7 +136,8 @@ public partial class ModMenu : MonoBehaviour
             }
             return;
         }
-        bool want = stand != null ? Near() : MenuButton();
+        // Redux: the owner's menu is a panel in front of you that Y toggles (ModMenu.Panel.cs).
+        bool want = stand != null ? Near() : (Panel ? PanelWanted() : MenuButton());
         if (want)
         {
             if (!shown)
@@ -147,7 +148,14 @@ public partial class ModMenu : MonoBehaviour
                 anim = 0f;
                 ShowPage();
                 Place3D();
-                lastTouched = Touching();
+                if (Panel)
+                {
+                    PanelOpened();
+                }
+                else
+                {
+                    lastTouched = Touching();
+                }
             }
             anim = Mathf.MoveTowards(anim, 1f, Time.unscaledDeltaTime / 0.18f);
             Presses();
@@ -175,7 +183,7 @@ public partial class ModMenu : MonoBehaviour
         {
             return;
         }
-        HideToy(shown && stand == null);
+        HideToy(shown && stand == null && !Panel);
         float dt = Time.deltaTime;
         if (MonsterBrain.Frozen)
         {
@@ -205,7 +213,7 @@ public partial class ModMenu : MonoBehaviour
         }
         Transform head = Head();
         Vector3 fwd = head.forward * flySpeed * (fastFly ? 2.5f : 1f);
-        bool flyBtn = (fly || fastFly || noclip) && FlyButton();
+        bool flyBtn = (fly || fastFly || noclip) && FlyButton() && !(Panel && shown);   // Redux: the trigger presses the panel while it's up
         if (!busy && local != null && local.OnLegs)
         {
             SetFloating(false);
@@ -289,16 +297,20 @@ public partial class ModMenu : MonoBehaviour
             Place3D();
             Animate();
         }
+        if (Panel)
+        {
+            PanelLate();
+        }
         if (cursor != null)
         {
-            bool on = shown && !closing;
+            bool on = shown && !closing && (!Panel || pointerDist >= 0f);
             if (on != cursor.gameObject.activeSelf)
             {
                 cursor.gameObject.SetActive(on);
             }
             if (on)
             {
-                cursor.position = Fingertip();
+                cursor.position = Panel ? pointerAt : Fingertip();
                 float s = stand != null ? 1f : RigScale;
                 cursor.localScale = Vector3.one * 0.012f * s;
             }
@@ -465,6 +477,11 @@ public partial class ModMenu : MonoBehaviour
             root.localScale = Vector3.one * (standWidth / W) * Mathf.Max(e0, 0.0001f);
             return;
         }
+        if (Panel)
+        {
+            PlacePanel3D();
+            return;
+        }
         if (extra && host != null)
         {
             place = host.place;
@@ -588,7 +605,7 @@ public partial class ModMenu : MonoBehaviour
 
     private float WidthM()
     {
-        return RigScale * W * sizeM * (opLook ? 1.15f : 1f) / Mathf.Max(W, H);
+        return RigScale * W * sizeM * PanelFactor * (opLook ? 1.15f : 1f) / Mathf.Max(W, H);
     }
 
     private static float EaseOutBack(float x)

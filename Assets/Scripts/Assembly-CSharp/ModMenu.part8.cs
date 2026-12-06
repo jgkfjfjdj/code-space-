@@ -376,7 +376,7 @@ public partial class ModMenu : MonoBehaviour
 
     private string BuildPages_b__147_59()
     {
-        return Mathf.RoundToInt(sizeM * 100f).ToString() + " CM";
+        return Mathf.RoundToInt(sizeM * PanelFactor * 100f).ToString() + " CM";
     }
 
     private void BuildPages_b__147_60()

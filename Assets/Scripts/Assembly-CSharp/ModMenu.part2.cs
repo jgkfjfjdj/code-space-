@@ -116,11 +116,10 @@ public partial class ModMenu : MonoBehaviour
             Action(p, "SPLASH LOBBY", BuildPages_b__147_56, null);
 
             p = AddPage("MENU");
-            Setting(p, "SITS", BuildPages_b__147_57, BuildPages_b__147_58);
+            // Redux: the owner's menu is a panel in front of you now (ModMenu.Panel.cs), so where it
+            // sits in your hand (SITS, OFF THE PALM, TURN) no longer applies.
             Setting(p, "SIZE", BuildPages_b__147_59, BuildPages_b__147_60);
             Setting(p, "UP / DOWN", BuildPages_b__147_61, BuildPages_b__147_62);
-            Setting(p, "OFF THE PALM", BuildPages_b__147_63, BuildPages_b__147_64);
-            Setting(p, "TURN", BuildPages_b__147_65, BuildPages_b__147_66);
             Setting(p, "FLY SPEED", BuildPages_b__147_67, BuildPages_b__147_68);
             Action(p, "TURN EVERYTHING OFF", BuildPages_b__147_69, null);
 

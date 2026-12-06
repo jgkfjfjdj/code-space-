@@ -39,6 +39,19 @@ public partial class ModMenu : MonoBehaviour
 
     private void Presses()
     {
+        if (Panel)
+        {
+            PanelPresses();   // Redux: pointed at with the right hand (ModMenu.Panel.cs)
+        }
+        else
+        {
+            TouchPresses();
+        }
+        EditorClicks();
+    }
+
+    private void TouchPresses()
+    {
         Hit h = Touching();
         if (h != null)
         {
@@ -57,6 +70,10 @@ public partial class ModMenu : MonoBehaviour
             }
         }
         lastTouched = h;
+    }
+
+    private void EditorClicks()
+    {
         if (!Application.isEditor)
         {
             return;

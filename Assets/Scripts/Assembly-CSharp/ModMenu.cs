@@ -556,7 +556,7 @@ public partial class ModMenu : MonoBehaviour
         cursor.gameObject.SetActive(false);
         if (stand == null)
         {
-            Debug.Log("[ModMenu] ready: hold Y (left controller) to open" + (Application.isEditor ? ", or M in the editor" : ""));
+            Debug.Log("[ModMenu] ready: " + (Panel ? "press Y (left controller) to open or close, point with your right hand and pull the trigger" : "hold Y (left controller) to open") + (Application.isEditor ? ", or M in the editor" : ""));
         }
     }
 
@@ -650,6 +650,7 @@ public partial class ModMenu : MonoBehaviour
         }
         if (root != null) Destroy(root.gameObject);
         if (cursor != null) Destroy(cursor.gameObject);
+        PanelGone();
         if (sound != null) Destroy(sound.gameObject);
         if (unlitMat != null) Destroy(unlitMat);
         if (espMat != null) Destroy(espMat);
