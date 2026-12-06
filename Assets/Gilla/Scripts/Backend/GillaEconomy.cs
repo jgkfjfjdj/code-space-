@@ -1,4 +1,4 @@
-// Test-project PlayFab economy (not in the shipped game). Switch: Assets/Resources/GillaEconomySettings.asset.
+// Test-project PlayFab economy (not in the shipped game). Switch: Assets/Gilla/Resources/GillaEconomySettings.asset.
 //
 // With it on, the player's PlayFab account is the truth: coins and bolts are PlayFab virtual currencies, owned
 // cosmetics / bundles / mod-menu add-ons are PlayFab inventory items, and buying uses PlayFab's PurchaseItem at the
@@ -151,7 +151,7 @@ public static partial class GillaEconomy
             warnedCatalog = true;
             Debug.LogWarning("[GillaEconomy] " + elsewhere + " item(s) in this account are from the catalog '" + otherCatalog
                 + "', but the game reads the catalog '" + Settings.catalogVersion + "', so they don't count as owned. Name your PlayFab catalog '"
-                + Settings.catalogVersion + "' (Economy (Legacy) > Catalogs) and grant from it, or set catalogVersion in Assets/Resources/GillaEconomySettings.asset.");
+                + Settings.catalogVersion + "' (Economy (Legacy) > Catalogs) and grant from it, or set catalogVersion in Assets/Gilla/Resources/GillaEconomySettings.asset.");
         }
         AdoptOwned(coins, bolts, names);
     }

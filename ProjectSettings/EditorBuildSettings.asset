@@ -6,10 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Loading.unity
+    path: Assets/Gilla/Scenes/Loading.unity
     guid: a7614c8e310dd2d4ebf0a8a405e4c7b9
   - enabled: 1
-    path: Assets/Scenes/Main.unity
+    path: Assets/Gilla/Scenes/Main.unity
     guid: 0484ff8b838d0e84787ee8e42af00689
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: c2148cc75ebde7b4ebcd21dae58356ef, type: 2}

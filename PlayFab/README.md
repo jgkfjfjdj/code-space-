@@ -1,6 +1,6 @@
 # PlayFab setup for the Gilla test project (legacy economy)
 
-The game reads this switch: `Assets/Resources/GillaEconomySettings.asset` (Use PlayFab Economy on = everything is bought at
+The game reads this switch: `Assets/Gilla/Resources/GillaEconomySettings.asset` (Use PlayFab Economy on = everything is bought at
 these PlayFab catalog prices with virtual currency; no Meta store / SKUs; nothing free). Title ID: `Assets/PlayFabSDK/Shared/Public/Resources/PlayFabSharedSettings.asset`.
 
 1. **Economy (Legacy) > Currencies**: add

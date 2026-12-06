@@ -8,7 +8,7 @@
 // found the bundles in the APK's zip directory, read them through a decrypting stream (MapStream, with
 // GillaChaCha), and gave the game Load / LoadAsync / LoadAll by name over the content bundle.
 //
-// Restored project: its map (Assets/Scenes) and its content (Assets/Resources) came from build 462973,
+// Restored project: its map (Assets/Gilla/Scenes) and its content (Assets/Gilla/Resources) came from build 462973,
 // where nothing was encrypted, so they are built into the player as usual and nothing here needs a key.
 // With no packed bundle in the APK (always, for a build of this project) the map and the content count
 // as Open at once and Load / LoadAsync / LoadAll are Resources.Load / LoadAsync / LoadAll. The packed

@@ -13,15 +13,15 @@ star [Tdiz's repository](https://github.com/Tdiz-1/Gilla-Project-Open-Source) an
 
 ## Added in this fork
 
-| Feature | What it does | Scripts (in `Assets/Scripts/Assembly-CSharp/`) |
+| Feature | What it does | Scripts (in `Assets/Gilla/Scripts/`) |
 |---------|--------------|---------|
-| Backflips | Flick the right stick down (B on PC) to backflip | `Fork/GillaBackflip.cs` |
-| Emotes | HI!, GG, LOL, HELP! and DANCE! bubbles over your head, seen by the room | `Fork/GillaEmotes.cs`, `Fork/GillaEmoteBubble.cs`, `Fork/NetworkApe.Emotes.cs` |
-| High fives | Slap hands with another player for a burst, a sound and a buzz | `Fork/GillaHighFive.cs`, `Fork/NetworkApe.HighFive.cs` |
-| Hot Potato | A lobby of its own (room `POTATO`), played in the base: pass the fused potato by touch, last one standing wins | `Fork/GillaHotPotato.cs`, `Fork/NetworkApe.HotPotato.cs` |
-| Hide and Seek in the dark | A lobby of its own (room `HIDESEEK`), played in the base with the lights out: hiders get 30 s, seekers tag them with a hand and they join the seekers | `Fork/GillaHideSeek.cs`, `Fork/GillaForkModes.cs`, `Fork/NetworkApe.Modes.cs` |
-| MODES page | A new page on the computer: 1-3 joins a public Regular, Hot Potato or Hide and Seek room | `Fork/GillaComputer.Modes.cs` |
-| Owner menu panel | On a headset, the owner menu floats in front of you and is used with a right-hand pointer | `Fork/ModMenu.Panel.cs` |
+| Backflips | Flick the right stick down (B on PC) to backflip | `Player/Fork/GillaBackflip.cs` |
+| Emotes | HI!, GG, LOL, HELP! and DANCE! bubbles over your head, seen by the room | `Player/Fork/GillaEmotes.cs`, `Player/Fork/GillaEmoteBubble.cs`, `Network/Fork/NetworkApe.Emotes.cs` |
+| High fives | Slap hands with another player for a burst, a sound and a buzz | `Player/Fork/GillaHighFive.cs`, `Network/Fork/NetworkApe.HighFive.cs` |
+| Hot Potato | A lobby of its own (room `POTATO`), played in the base: pass the fused potato by touch, last one standing wins | `Modes/Fork/GillaHotPotato.cs`, `Network/Fork/NetworkApe.HotPotato.cs` |
+| Hide and Seek in the dark | A lobby of its own (room `HIDESEEK`), played in the base with the lights out: hiders get 30 s, seekers tag them with a hand and they join the seekers | `Modes/Fork/GillaHideSeek.cs`, `Modes/Fork/GillaForkModes.cs`, `Network/Fork/NetworkApe.Modes.cs` |
+| MODES page | A new page on the computer: 1-3 joins a public Regular, Hot Potato or Hide and Seek room | `UI/Fork/GillaComputer.Modes.cs` |
+| Owner menu panel | On a headset, the owner menu floats in front of you and is used with a right-hand pointer | `ModMenu/Fork/ModMenu.Panel.cs` |
 | More daily quests | Six new quests (below) | `GillaQuests.cs` |
 
 They set themselves up at runtime: no scene changes are needed. Hot Potato and Hide and Seek are
@@ -84,11 +84,39 @@ quests go straight to PlayFab, so the CloudScript needs no change for them.
 - Desktop controls for playing without a headset.
 - Tuned to run on Quest.
 
+## Project layout
+
+Everything the game made is under `Assets/Gilla/`:
+
+```
+Assets/
+├── Gilla/
+│   ├── Animation/    Clips, Controllers, Avatars (each with a Restored/ folder from the shipped build)
+│   ├── Audio/        sound clips (+ Restored/)
+│   ├── Data/         ScriptableObjects/, Text/
+│   ├── Editor/       the Gilla editor tools (build, bake, PlayFab catalog export, XR setup...)
+│   ├── Fonts/
+│   ├── Materials/    (+ Physics/, Restored/)
+│   ├── Meshes/       (+ Restored/)
+│   ├── Prefabs/      (+ Restored/, Restored/Cosmetics/)
+│   ├── Resources/    the game's Resources.Load assets (catalogs, gore, sounds, economy settings...)
+│   ├── Restored/Resources/  the shipped build's own Resources (kept apart: its monstergore shares names)
+│   ├── Scenes/       Loading.unity, Main.unity, Main/ (lighting, navmesh, occlusion data)
+│   ├── Scripts/      by system: Audio, Backend, Camera, Core, Gore, GorillaLocomotion, Items, Mining,
+│   │                 ModMenu, Moderation, Modes, Monsters, Network, Player, Progression, Sandbox,
+│   │                 Shop, UI, Voice, World (this fork's additions are in each one's Fork/ folder)
+│   ├── Shaders/      (+ Compute/)
+│   └── Textures/     (+ Arrays/, Cubemaps/, Sprites/, Restored/)
+├── Resources/        third-party settings their packages look for here (Photon, LIV, Oculus)
+├── Bakery/, Settings/  the Bakery lightmapper and its settings (it uses these paths)
+└── Photon/, PlayFabSDK/, XR/, LCKBuildLinker/
+```
+
 ## Getting started
 
 1. Install Unity **6000.3.21f1**. Add **Android Build Support** if you want to build for Quest.
 2. Clone this repository (it's big, about 5 GB) and add the folder to Unity Hub. The first import takes a while.
-3. Open `Assets/Scenes/Loading.unity` and press **Play**.
+3. Open `Assets/Gilla/Scenes/Loading.unity` and press **Play**.
 
 This copy is set up for **this fork's** servers (its own Photon apps and PlayFab title, see [Use your own servers](#use-your-own-servers)).
 
@@ -157,7 +185,7 @@ PlayFab doesn't let titles created after November 1, 2026 use the legacy economy
 3. Deploy the CloudScript (step 4). In Economy v2 it gives new players their 500 starting Coins and adds the Coins and Bolts they earn.
 4. To give items by hand, go to **Players → the player → Inventory (V2)** and add them by Friendly ID, for example `PartyHat`, `CO` or a bundle like `Cowboy`.
 
-In Economy v2, skin crates are rolled by the game and only give skins you don't have yet. More details are in `PlayFab/README.md`. To try Economy v2 on an older title, set **Economy** to **V2Only** in `Assets/Resources/GillaEconomySettings.asset`.
+In Economy v2, skin crates are rolled by the game and only give skins you don't have yet. More details are in `PlayFab/README.md`. To try Economy v2 on an older title, set **Economy** to **V2Only** in `Assets/Gilla/Resources/GillaEconomySettings.asset`.
 
 ## Notes
 

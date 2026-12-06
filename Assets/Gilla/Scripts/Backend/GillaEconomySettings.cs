@@ -1,4 +1,4 @@
-// Test-project economy switch (not in the shipped game). Lives at Assets/Resources/GillaEconomySettings.asset.
+// Test-project economy switch (not in the shipped game). Lives at Assets/Gilla/Resources/GillaEconomySettings.asset.
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Gilla/Economy Settings", fileName = "GillaEconomySettings")]
