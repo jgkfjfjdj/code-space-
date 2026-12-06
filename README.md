@@ -24,13 +24,16 @@ star [Tdiz's repository](https://github.com/Tdiz-1/Gilla-Project-Open-Source) an
 | Mining Rush | A lobby of its own (room `RUSH`), played in the base's cave: RED vs BLUE for 5 minutes, every ore you break scores for your team (copper 1, silver 2, amethyst 3, gold 4, cyanite 6, emerald 8). Everyone gets a metal pickaxe; the winners get 100 coins each (a draw, 50) | `Modes/Fork/GillaMiningRush.cs`, `Network/Fork/NetworkApe.MiningRush.cs` (and a `Broke` event in `Mining/GillaOreField.cs`) |
 | Weather and day/night | A 24-minute day and night, and weather that changes every 6 minutes (clear, cloudy, fog, rain, storms with lightning and thunder), the same for everyone (it runs off the clock). Only outside: under a roof the rain stops. In the base's lobbies and offline | `World/Fork/GillaWeather.cs` (hooked into `World/GillaAtmosphere.cs`) |
 | Sandbox spawn tablet | In the SANDBOX lobby: a tablet in your left hand listing every prop, a dummy, and clear rows; poke a row to make it in front of you | `Sandbox/Fork/GillaSpawnTablet.cs` |
+| Fishing | Click the right stick (G on PC) for a rod everyone can see; hold the trigger, swing and let go to cast (C on PC). In the cave's water the bobber floats until a bite (4-15 s, sooner in the rain): yank within the bite to hook it. Eight catches from an OLD BOOT to a GOLDEN GILLAFISH, paid in bolts (bigger ones more); not in the Sandbox or as a monster | `Player/Fork/GillaFishing.cs`, `Network/Fork/NetworkApe.Fishing.cs` |
+| Pets | Six pets (SLIME, BAT, DRONE, GHOST, ROCKY, GLOWBUG) bought with coins on the computer's PETS page; yours follows you (fliers at your shoulder, walkers hopping beside you), everyone sees it, and touching a pet makes it happy | `Player/Fork/GillaPets.cs`, `Network/Fork/NetworkApe.Pets.cs`, `UI/Fork/GillaComputer.Pets.cs` |
+| Mining upgrades | Bought with bolts on the computer's UPGRADE page, five levels each: POWER (+25% pick damage a level, capped at the ore field's 24 a hit), FORTUNE (+10% bolts a level for ore and crystal you recycle), HASTE (-10% wait between strikes a level) | `Mining/Fork/GillaMiningUpgrades.cs`, `UI/Fork/GillaComputer.Upgrades.cs` (hooked into `Mining/GillaMinePick.cs` and `Items/GillaRecycler.Tally.cs`) |
 | MODES page | A new page on the computer: 1-5 joins a public Regular, Hot Potato, Hide and Seek, Freeze Tag or Mining Rush room | `UI/Fork/GillaComputer.Modes.cs` |
 | Owner menu panel | On a headset, the owner menu floats in front of you and is used with a right-hand pointer | `ModMenu/Fork/ModMenu.Panel.cs` |
 | More daily quests | Six new quests (below) | `GillaQuests.cs` |
 
-They set themselves up at runtime: no scene changes are needed. Hot Potato, Hide and Seek, Freeze
+They set themselves up at runtime: no scene changes are needed. Pets owned and mining upgrade levels are kept on the device (PlayerPrefs), not in the PlayFab catalog; their prices are taken from your coins / bolts like other purchases. Hot Potato, Hide and Seek, Freeze
 Tag and Mining Rush are joined from the computer's MODES page (or a mode button whose Room is
-`POTATO`, `HIDESEEK`, `FREEZE` or `RUSH`). `NetworkBootstrap.NetVersion` is 72, so these builds
+`POTATO`, `HIDESEEK`, `FREEZE` or `RUSH`). `NetworkBootstrap.NetVersion` is 73, so these builds
 don't share rooms with builds without the additions. Infection, friends and parties aren't in this list: the base game has its own.
 
 ### Controls added
@@ -45,6 +48,11 @@ don't share rooms with builds without the additions. Infection, friends and part
 | Sandbox spawn tablet | Click the right stick (as an ape, in the SANDBOX); poke a row with your right hand | Tab; click a row |
 | Owner menu (panel) | Y opens or closes it; point with your right hand, pull the right trigger | M (as before) |
 | Change mode | Computer: MODES page, 1-5 | Same |
+| Fishing rod out / away | Click the right stick (outside the SANDBOX) | G |
+| Cast | Hold the right trigger, swing the rod, let go | C |
+| Hook a bite / reel in | Yank the rod, or pull the right trigger | C |
+| Buy / put out a pet | Computer: PETS page, 1-6 (OPTION 1 puts it away) | Same |
+| Buy a mining upgrade | Computer: UPGRADE page, 1-3 | Same |
 
 ### New daily quests
 

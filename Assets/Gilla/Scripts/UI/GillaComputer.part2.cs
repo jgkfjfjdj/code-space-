@@ -6,7 +6,7 @@ public partial class GillaComputer : MonoBehaviour
 {
     static GillaComputer()
     {
-        PageNames = new string[] { "CODE", "COLOR", "SETTINGS", "PARTY", "AUDIO", "MODES" };
+        PageNames = new string[] { "CODE", "COLOR", "SETTINGS", "PARTY", "AUDIO", "MODES", "PETS", "UPGRADE" };
         BaseMap = Shader.PropertyToID("_BaseMap");
         // The default colour code (0-9 per channel): the green fur, from the shipped build's static array data.
         rgb = new int[] { 3, 6, 1 };

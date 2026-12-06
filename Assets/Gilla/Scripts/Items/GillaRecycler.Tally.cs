@@ -187,6 +187,13 @@ public partial class GillaRecycler
 	// What's yours of the batch, paid in one go; the quests hear of each thing.
 	private void Pay()
 	{
+		// Redux: the FORTUNE mining upgrade's extra bolts on your ore and crystal (GillaMiningUpgrades).
+		for (int i = 0; i < confirming.Count; i++)
+		{
+			int more = GillaMiningUpgrades.FortuneBonus(confirming[i].label, confirming[i].coins);
+			unpaid += more;
+			total += more;
+		}
 		if (unpaid > 0)
 		{
 			Coins.AddBolts(unpaid);

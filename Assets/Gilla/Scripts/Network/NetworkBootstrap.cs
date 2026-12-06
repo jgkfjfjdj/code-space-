@@ -54,10 +54,10 @@ public partial class NetworkBootstrap : MonoBehaviour
     public NetworkObject apePrefab;
     [Tooltip("What every room's name starts with: this, the version, the kind of lobby and the code.")]
     public string roomName = "Gilla";
-    // Redux: 72 for this fork's additions to NetworkApe (emotes, Hot Potato, high fives, Hide and
-    // Seek, Freeze Tag, Mining Rush); builds with other networked state can't share a room. The game
+    // Redux: 73 for this fork's additions to NetworkApe (emotes, Hot Potato, high fives, Hide and
+    // Seek, Freeze Tag, Mining Rush, fishing rods, pets); builds with other networked state can't share a room. The game
     // itself is 70's (481502).
-    public const int NetVersion = 72;
+    public const int NetVersion = 73;
     public const int PublicCodeLength = 5;
     public const string CodeChars = "BCDFGHJKLMNPQRSTVWXZ23456789";
     public static int TestRoomSize;

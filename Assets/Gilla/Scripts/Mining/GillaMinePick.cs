@@ -175,8 +175,8 @@ public class GillaMinePick : NetworkBehaviour
             if (speed >= strikeSpeed)
             {
                 if (Time.time < clangAt) return;
-                clangAt = Time.time + Again;
-                bool broke = ore.Struck(at, faces, MiningDamage);
+                clangAt = Time.time + GillaMiningUpgrades.Haste(Again);     // Redux: HASTE upgrade
+                bool broke = ore.Struck(at, faces, GillaMiningUpgrades.Power(MiningDamage));     // Redux: POWER upgrade
                 Buzz(broke ? 0.9f : 0.6f, broke ? 0.14f : 0.07f);
                 return;
             }
