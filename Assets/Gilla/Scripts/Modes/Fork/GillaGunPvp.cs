@@ -364,6 +364,7 @@ public class GillaGunPvp : MonoBehaviour
         if (killer != null && killer.IsLocal)
         {
             killer.AddGunKill();
+            GillaAchievements.Report(GillaAchievements.Stat.PvpKills);   // Redux: achievements
             GillaForkModes.Say("YOU SHOT " + v, "KILLS: " + killer.GunKills);
             Buzz(XRNode.RightHand, 1f, 0.2f);
         }

@@ -694,6 +694,7 @@ public partial class GillaCloud : MonoBehaviour
         keys.Add("Xp");
         keys.Add(StashKey);
         keys.Add(CaveFusesKey);
+        keys.Add(GillaForkSave.ServerKey);   // Redux
         request.Keys = keys;
         PlayFabClientAPI.GetUserData(request, LoadProfile_b__72_0,
             error => Debug.LogWarning("[GillaCloud] couldn't read what you wear: " + error.GenerateErrorReport()),

@@ -133,6 +133,7 @@ public static class GillaQuests
         {
             return;
         }
+        GillaAchievements.Quest(stat, amount);   // Redux: achievements count the same things, for good
         Load();
         bool changed = false;
         for (int i = 0; i < 3; i++)

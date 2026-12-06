@@ -17,7 +17,7 @@ public partial class GillaComputer : MonoBehaviour
     public const int CodePage = 0;
     public const int ColorPage = 1;
     public const int SettingsPage = 2;
-    private static readonly string[] PageNames = new[] { "CODE", "COLOR", "SETTINGS", "PARTY", "AUDIO", "MODES", "PETS", "UPGRADE", "TRADE" };   // Redux: MODES, PETS, UPGRADE, TRADE (UI/Fork)
+    private static readonly string[] PageNames = new[] { "CODE", "COLOR", "SETTINGS", "PARTY", "AUDIO", "MODES", "PETS", "UPGRADE", "TRADE", "BADGES", "CRAFT", "MUSIC" };   // Redux: MODES ... MUSIC (UI/Fork)
     private const int W = 320;
     private const int H = 240;
     private const int MaxCode = 8;
@@ -206,6 +206,9 @@ public partial class GillaComputer : MonoBehaviour
         else if (page == PetsPage) PetsKey(id, digit);   // Redux
         else if (page == UpgradesPage) UpgradesKey(id, digit);   // Redux
         else if (page == TradePage) TradeKey(id, digit);   // Redux
+        else if (page == BadgesPage) BadgesKey(id, digit);   // Redux
+        else if (page == CraftPage) CraftKey(id, digit);   // Redux
+        else if (page == MusicPage) MusicKey(id, digit);   // Redux
         else
         {
             SettingsKey(id, digit);
@@ -398,7 +401,8 @@ public partial class GillaComputer : MonoBehaviour
             NetworkBootstrap.PlayerId, kind, room, "|",
             boot != null ? boot.WaitingCode : "", "|",
             SettingsState(), "|", boot != null ? boot.OfflineWhy : "", "|",
-            PartyState(), "|", PetsState(), "|", UpgradesState(), "|", TradeState()   // Redux: PETS, UPGRADE, TRADE
+            PartyState(), "|", PetsState(), "|", UpgradesState(), "|", TradeState(), "|",   // Redux: PETS ... MUSIC
+            BadgesState(), "|", CraftState(), "|", MusicState()
         });
         if (!force && state == shown && tex != null)
         {
@@ -430,7 +434,10 @@ public partial class GillaComputer : MonoBehaviour
         Line(title, 160, 14, "GillaOS", new ScreenFont.Style { scale = 2, slant = 0.25f, colours = Silver, shadow = Shadow }, true);
         ScreenFont.Style selected = new ScreenFont.Style { bold = true, scale = 1, slant = 0f, colours = Milk };
         int y = 46;
-        for (int i = 0; i < PageNames.Length; i++)
+        // Redux: more pages than fit: nine at a time, scrolled to keep the one you're on in view
+        const int PagesShown = 9;
+        int firstPage = Mathf.Clamp(page - PagesShown / 2, 0, Mathf.Max(0, PageNames.Length - PagesShown));
+        for (int i = firstPage; i < PageNames.Length && i < firstPage + PagesShown; i++)
         {
             if (i == page)
             {
@@ -456,6 +463,9 @@ public partial class GillaComputer : MonoBehaviour
         else if (page == PetsPage) DrawPets(hint);   // Redux
         else if (page == UpgradesPage) DrawUpgrades(hint);   // Redux
         else if (page == TradePage) DrawTrade(hint);   // Redux
+        else if (page == BadgesPage) DrawBadges(hint);   // Redux
+        else if (page == CraftPage) DrawCraft(hint);   // Redux
+        else if (page == MusicPage) DrawMusic(hint);   // Redux
         else
         {
             DrawSettings(hint);

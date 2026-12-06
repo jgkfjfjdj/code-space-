@@ -460,7 +460,12 @@ public class GillaLavaRise : MonoBehaviour
         }
         int coins = CoinsFor(you, up, survivors, here != null ? here.winCoins : 150);
         string bottom = survivors > 1 ? survivors + " APES SURVIVED" : "THE LAVA WINS THIS TIME";
-        if (you) bottom = "LAST APE STANDING";
+        if (you)
+        {
+            bottom = "LAST APE STANDING";
+            GillaAchievements.Report(GillaAchievements.Stat.LavaWins);
+            GillaAchievements.Report(GillaAchievements.Stat.ModeWins);
+        }
         if (coins > 0)
         {
             bottom += "  +" + coins + " COINS";

@@ -1,8 +1,9 @@
 // What's kept on the account besides the profile (as the shipped build kept them, in the player's PlayFab
 // user data): your stash (GillaStashSave, key "Stash") and the dig site's fuses you've put in
-// (GillaCaveFuses, key "CaveFuses"). They're read with the profile at sign-in (LoadProfile) and saved
-// with it (SaveProfile) once the account's copy has been read; the device's own copy (PlayerPrefs) is
-// what's used offline, and anything changed offline goes up the next time you're signed in.
+// (GillaCaveFuses, key "CaveFuses"), and (Redux) the fork's progress (GillaForkSave, key "Fork").
+// They're read with the profile at sign-in (LoadProfile) and saved with it (SaveProfile) once the
+// account's copy has been read; the device's own copy (PlayerPrefs) is what's used offline,
+// and anything changed offline goes up the next time you're signed in.
 using UnityEngine;
 
 public partial class GillaCloud
@@ -38,6 +39,14 @@ public partial class GillaCloud
         }
         try
         {
+            GillaForkSave.FromAccount(data != null && data.TryGetValue(GillaForkSave.ServerKey, out record) ? record.Value : null);   // Redux
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning("[GillaCloud] couldn't take the fork's progress from the account: " + e.Message);
+        }
+        try
+        {
             GillaCaveFuses.FromAccount(fuses);
         }
         catch (System.Exception e)
@@ -59,6 +68,11 @@ public partial class GillaCloud
         {
             data[CaveFusesKey] = fuses;
         }
+        string fork = GillaForkSave.ToAccount();   // Redux: streak, achievements, pet XP, crafting, stash space
+        if (fork != null)
+        {
+            data[GillaForkSave.ServerKey] = fork;
+        }
     }
 
     // The profile's save went through: so did they.
@@ -66,5 +80,6 @@ public partial class GillaCloud
     {
         GillaStashSave.AccountSaved();
         GillaCaveFuses.AccountSaved();
+        GillaForkSave.AccountSaved();   // Redux
     }
 }

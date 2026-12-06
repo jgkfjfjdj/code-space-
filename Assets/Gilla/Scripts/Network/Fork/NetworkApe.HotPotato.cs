@@ -92,5 +92,6 @@ public partial class NetworkApe
     public void RPC_PotatoSay(string top, string bottom)
     {
         GillaHotPotato.Say(top, bottom);
+        if (bottom == "HOT POTATO") GillaAchievements.HeardModeEnd(top);   // Redux: "<NAME> WINS!"
     }
 }

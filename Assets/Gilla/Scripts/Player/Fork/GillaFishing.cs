@@ -416,6 +416,8 @@ public class GillaFishing : MonoBehaviour
         int bolts = BoltsFor(kind, size);
         Coins.AddBolts(bolts);
         Catch c = Catches[kind];
+        GillaAchievements.Report(GillaAchievements.Stat.FishCaught);   // Redux: achievements
+        if (c.name == "GOLDEN GILLAFISH") GillaAchievements.Report(GillaAchievements.Stat.GoldenFish);
         GillaToast.Show(1, c.name + "!", size + " CM  +" + bolts.ToString("N0") + " BOLTS", false);
         if (me.Object != null && me.Object.IsValid) me.RPC_FishCaught((byte)kind, (byte)size);
         else Caught(me, (byte)kind, (byte)size);

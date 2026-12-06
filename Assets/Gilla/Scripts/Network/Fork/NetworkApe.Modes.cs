@@ -23,6 +23,7 @@ public partial class NetworkApe
     public void RPC_ModeSay(string top, string bottom)
     {
         GillaForkModes.Say(top, bottom);
+        GillaAchievements.HeardModeEnd(top);   // Redux: a round won on your side counts
     }
 
     // ---- Hide and Seek ----

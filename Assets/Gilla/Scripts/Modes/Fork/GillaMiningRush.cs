@@ -520,6 +520,7 @@ public class GillaMiningRush : MonoBehaviour
         int coins = CoinsFor(mine, winner, red, blue, here != null ? here.winCoins : 100);
         string bottom = ScoreLine(red, blue) + (coins > 0 ? "  +" + coins + " COINS" : "");
         GillaForkModes.Say(top, bottom);
+        if (winner != NetworkApe.NoTeam && mine == winner) GillaAchievements.Report(GillaAchievements.Stat.ModeWins);
         if (coins > 0)
         {
             Coins.Add(coins);

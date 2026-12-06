@@ -413,6 +413,7 @@ public class GillaTrade : MonoBehaviour
         doneAt = Time.time;
         added.Clear();
         Said = "TRADE DONE!";
+        GillaAchievements.Report(GillaAchievements.Stat.Trades);
         GillaToast.Show(1, "TRADE DONE!", "YOU GOT " + theirs.Describe(PetName), false);
         GillaForkModes.Buzz(0.6f, 0.15f);
     }

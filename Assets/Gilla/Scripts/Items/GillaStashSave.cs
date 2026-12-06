@@ -19,9 +19,16 @@ public static class GillaStashSave
     private const string BaseKey = "Gilla.Stash.Base";
     private const string ServerKey = "Stash";
     // The most it holds, all things together (the build's constant: 40, as its screen shows "2/40").
-    public const int Most = 40;
+    // Redux: 40 and up, with the stash space bought on the computer's UPGRADE page (GillaStashUpgrades).
+    public static int Most
+    {
+        get { return GillaStashUpgrades.Space; }
+    }
     // The most of one thing (no more than all of it).
-    public const int MostOfOne = Most;
+    public static int MostOfOne
+    {
+        get { return Most; }
+    }
     private const float SaveAfter = 2f;
 
     private static List<(string label, int count)> items;
@@ -230,15 +237,16 @@ public static class GillaStashSave
             string label = Clean(p.Substring(0, eq));
             int count;
             if (label.Length == 0 || !int.TryParse(p.Substring(eq + 1), out count) || count <= 0) continue;
-            count = Mathf.Min(count, MostOfOne);
-            if (total + count > Most) count = Most - total;
+            // Redux: read up to the biggest stash there is, so nothing's lost where the space is smaller
+            count = Mathf.Min(count, GillaStashUpgrades.Top);
+            if (total + count > GillaStashUpgrades.Top) count = GillaStashUpgrades.Top - total;
             if (count <= 0) break;
             int at = -1;
             for (int j = 0; j < list.Count; j++)
             {
                 if (list[j].Item1 == label) at = j;
             }
-            if (at >= 0) list[at] = (label, Mathf.Min(MostOfOne, list[at].Item2 + count));
+            if (at >= 0) list[at] = (label, Mathf.Min(GillaStashUpgrades.Top, list[at].Item2 + count));
             else list.Add((label, count));
             total += count;
         }
