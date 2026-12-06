@@ -1,7 +1,9 @@
-// Emotes. Click the left thumbstick in for HI!, or hold it in and push it a way:
-//   up GG, right LOL, left HELP!, down DANCE!
-// Everyone in the room sees the word in a bubble over your head for a few seconds, and DANCE!
-// sways your ape to a beat too (GillaEmoteBubble). On PC with no headset: keys 1-5.
+// Emotes. Hold the left thumbstick in and the emote wheel opens by your left hand (GillaEmoteWheel):
+// push the stick towards one of its eight and let the click go to send it; let go without pushing
+// anywhere for HI! (the middle). Round the wheel from the top:
+//   GG, YES!, LOL, CHEER!, DANCE!, NO!, HELP!, WOW!
+// Everyone in the room sees the word in a bubble over your head for a few seconds; DANCE! sways
+// your ape to a beat and CHEER! bounces it (GillaEmoteBubble). On PC with no headset: keys 1-9.
 //
 // Sets itself up: when a scene loads (and when the monster rig swaps back) it adds itself to the
 // object with GorillaLocomotion.Player on it, like GillaBackflip. It's sent to the room through
@@ -24,9 +26,16 @@ public class GillaEmotes : MonoBehaviour
     public const byte Lol = 3;
     public const byte Help = 4;
     public const byte Dance = 5;
+    public const byte Yes = 6;
+    public const byte No = 7;
+    public const byte Wow = 8;
+    public const byte Cheer = 9;
 
     // What each one says, by number (the bubble draws it in PixelFont).
-    public static readonly string[] Words = new string[] { "", "HI!", "GG", "LOL", "HELP!", "DANCE!" };
+    public static readonly string[] Words = new string[] { "", "HI!", "GG", "LOL", "HELP!", "DANCE!", "YES!", "NO!", "WOW!", "CHEER!" };
+
+    // The wheel's eight, clockwise from the top (the middle is HI!).
+    public static readonly byte[] Wheel = new byte[] { Gg, Yes, Lol, Cheer, Dance, No, Help, Wow };
 
     [Tooltip("How far the stick has to go (0-1) while held in to pick an emote.")]
     public float pushAt = 0.6f;
@@ -35,8 +44,21 @@ public class GillaEmotes : MonoBehaviour
 
     private static bool hooked;
     private bool clickWas;
-    private bool chose;
+    private int slot = -1;              // the wheel's slot picked while the click's held (-1: the middle)
     private float nextEmote;
+    private GillaEmoteWheel wheel;
+
+    // The wheel is open (the left stick's held in).
+    public bool WheelOpen
+    {
+        get { return clickWas; }
+    }
+
+    // The slot picked so far (-1: the middle, HI!).
+    public int WheelSlot
+    {
+        get { return slot; }
+    }
 
     public static bool Valid(byte id)
     {
@@ -78,7 +100,7 @@ public class GillaEmotes : MonoBehaviour
             return;
         }
         p.gameObject.AddComponent<GillaEmotes>();
-        Debug.Log("[GillaEmotes] added to '" + p.name + "': click the left stick (keys 1-5 on desktop) to emote");
+        Debug.Log("[GillaEmotes] added to '" + p.name + "': hold the left stick in for the emote wheel (keys 1-9 on desktop)");
     }
 
     // ---- Picking one ----
@@ -86,6 +108,15 @@ public class GillaEmotes : MonoBehaviour
     private void Update()
     {
         byte pick = Read();
+        bool show = clickWas && !MonsterPlayer.IsMonster && !GillaFreecam.On;
+        if (show && wheel == null)
+        {
+            wheel = GillaEmoteWheel.Make(this);
+        }
+        if (wheel != null)
+        {
+            wheel.Shown(show);
+        }
         if (pick == None || Time.time < nextEmote)
         {
             return;
@@ -109,33 +140,54 @@ public class GillaEmotes : MonoBehaviour
             if (keyboard.digit3Key.wasPressedThisFrame) return Lol;
             if (keyboard.digit4Key.wasPressedThisFrame) return Help;
             if (keyboard.digit5Key.wasPressedThisFrame) return Dance;
+            if (keyboard.digit6Key.wasPressedThisFrame) return Yes;
+            if (keyboard.digit7Key.wasPressedThisFrame) return No;
+            if (keyboard.digit8Key.wasPressedThisFrame) return Wow;
+            if (keyboard.digit9Key.wasPressedThisFrame) return Cheer;
             return None;
         }
         return Pick(StickClicked(), GillaSticks.Read(XRNode.LeftHand, 0f));
     }
 
-    // One emote per click: the first way the stick is pushed while it's held in, or HI! if it's
-    // let go without being pushed anywhere.
+    // One emote per click: while the stick's held in, the way it's pushed picks a slot of the wheel
+    // (the last one picked stays picked if the stick springs back); letting the click go sends it,
+    // or HI! if none was picked.
     private byte Pick(bool click, Vector2 stick)
     {
         if (!click)
         {
-            bool released = clickWas && !chose;
+            byte sent = None;
+            if (clickWas)
+            {
+                sent = slot >= 0 ? Wheel[slot] : Hi;
+            }
             clickWas = false;
-            chose = false;
-            return released ? Hi : None;
+            slot = -1;
+            return sent;
         }
         clickWas = true;
-        if (chose || stick.magnitude < pushAt)
+        int now = Slot(stick, pushAt);
+        if (now >= 0)
         {
-            return None;
+            slot = now;
         }
-        chose = true;
-        if (Mathf.Abs(stick.y) >= Mathf.Abs(stick.x))
+        return None;
+    }
+
+    // Which of the wheel's eight the stick points at (0 the top, clockwise), or -1 if it isn't
+    // pushed far enough.
+    public static int Slot(Vector2 stick, float pushAt)
+    {
+        if (stick.magnitude < pushAt)
         {
-            return stick.y > 0f ? Gg : Dance;
+            return -1;
         }
-        return stick.x > 0f ? Lol : Help;
+        float a = Mathf.Atan2(stick.x, stick.y) * Mathf.Rad2Deg;     // 0 up, 90 right
+        if (a < 0f)
+        {
+            a += 360f;
+        }
+        return Mathf.FloorToInt((a + 22.5f) / 45f) % 8;
     }
 
     private static bool StickClicked()
@@ -160,6 +212,14 @@ public class GillaEmotes : MonoBehaviour
             }
         }
         return false;
+    }
+
+    private void OnDestroy()
+    {
+        if (wheel != null)
+        {
+            Destroy(wheel.gameObject);
+        }
     }
 
     // ---- Sending and showing ----

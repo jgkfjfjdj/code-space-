@@ -32,6 +32,8 @@ public partial class NetworkBootstrap
             case Lobby.Sandbox: return CarryMark + "X";
             case Lobby.Potato: return CarryMark + "P";
             case Lobby.HideSeek: return CarryMark + "H";
+            case Lobby.Freeze: return CarryMark + "F";
+            case Lobby.Rush: return CarryMark + "R";
         }
         return "";
     }
@@ -47,6 +49,8 @@ public partial class NetworkBootstrap
             case 'X': return Lobby.Sandbox;
             case 'P': return Lobby.Potato;
             case 'H': return Lobby.HideSeek;
+            case 'F': return Lobby.Freeze;
+            case 'R': return Lobby.Rush;
         }
         return null;
     }
@@ -168,6 +172,8 @@ public partial class NetworkBootstrap
             case Lobby.Sandbox: return "THE SANDBOX";
             case Lobby.Potato: return "HOT POTATO";
             case Lobby.HideSeek: return "HIDE AND SEEK";
+            case Lobby.Freeze: return "FREEZE TAG";
+            case Lobby.Rush: return "MINING RUSH";
         }
         return "THE BASE";
     }

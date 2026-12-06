@@ -1,4 +1,4 @@
-// What this fork's game modes (Hot Potato, Hide and Seek) share: the lobby's runner, words on
+// What this fork's game modes (Hot Potato, Hide and Seek, Freeze Tag, Mining Rush) share: the lobby's runner, words on
 // everyone's HUD, a buzz in both hands, a player's name, and a hand touching another player.
 using System.Collections.Generic;
 using UnityEngine;

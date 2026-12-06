@@ -1,5 +1,5 @@
-// Redux addition: the computer's MODES page. 1-3 joins a public room of a lobby played in the base
-// (the regular game, HOT POTATO, HIDE AND SEEK). BE THE MONSTER, DON'T SPLASH and THE SANDBOX
+// Redux addition: the computer's MODES page. 1-5 joins a public room of a lobby played in the base
+// (the regular game, HOT POTATO, HIDE AND SEEK, FREEZE TAG, MINING RUSH). BE THE MONSTER, DON'T SPLASH and THE SANDBOX
 // have places of their own: their pods take you there.
 // (Wired into GillaComputer's pages by: "MODES" in PageNames, page == ModesPage -> ModesKey / DrawModes.)
 using UnityEngine;
@@ -12,7 +12,9 @@ public partial class GillaComputer
     {
         NetworkBootstrap.Lobby.Regular,
         NetworkBootstrap.Lobby.Potato,
-        NetworkBootstrap.Lobby.HideSeek
+        NetworkBootstrap.Lobby.HideSeek,
+        NetworkBootstrap.Lobby.Freeze,
+        NetworkBootstrap.Lobby.Rush
     };
 
     private static void ModesKey(string id, bool digit)
@@ -49,7 +51,7 @@ public partial class GillaComputer
             Line(text, here ? 80 : 86, y, (here ? ">" : "") + (i + 1) + " " + NetworkBootstrap.LabelOf(ModeKinds[i]), here ? sel : row, false);
             y += 13;
         }
-        Line(text, 160, 172, "1-3 join a public room of it", hint, true);
+        Line(text, 160, 172, "1-5 join a public room of it", hint, true);
         Line(text, 160, 181, "MONSTER, SPLASH, SANDBOX:", hint, true);
         Line(text, 160, 190, "use their pods in the base", hint, true);
     }

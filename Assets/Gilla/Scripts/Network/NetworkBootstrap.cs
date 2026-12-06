@@ -28,16 +28,18 @@ public partial class NetworkBootstrap : MonoBehaviour
         Splash = 2,
         Sandbox = 3,
         Potato = 4,     // Redux: HOT POTATO (GillaHotPotato), played in the base
-        HideSeek = 5    // Redux: HIDE AND SEEK in the dark (GillaHideSeek), played in the base
+        HideSeek = 5,   // Redux: HIDE AND SEEK in the dark (GillaHideSeek), played in the base
+        Freeze = 6,     // Redux: FREEZE TAG (GillaFreezeTag), played in the base
+        Rush = 7        // Redux: MINING RUSH (GillaMiningRush), played in the base's cave
     }
 
     // Redux: the highest Lobby (a room or a friend's word naming a higher one is from a newer build).
-    public const Lobby LastLobby = Lobby.HideSeek;
+    public const Lobby LastLobby = Lobby.Rush;
 
     // Redux: the lobbies played in the base (the regular map): no teleport between them.
     public static bool InBase(Lobby kind)
     {
-        return kind == Lobby.Regular || kind == Lobby.Potato || kind == Lobby.HideSeek;
+        return kind == Lobby.Regular || kind == Lobby.Potato || kind == Lobby.HideSeek || kind == Lobby.Freeze || kind == Lobby.Rush;
     }
 
     // Why a join was asked for.
@@ -52,9 +54,10 @@ public partial class NetworkBootstrap : MonoBehaviour
     public NetworkObject apePrefab;
     [Tooltip("What every room's name starts with: this, the version, the kind of lobby and the code.")]
     public string roomName = "Gilla";
-    // Redux: 71 for this fork's additions to NetworkApe (emotes, Hot Potato, high fives, Hide and
-    // Seek); builds with other networked state can't share a room. The game itself is 70's (481502).
-    public const int NetVersion = 71;
+    // Redux: 72 for this fork's additions to NetworkApe (emotes, Hot Potato, high fives, Hide and
+    // Seek, Freeze Tag, Mining Rush); builds with other networked state can't share a room. The game
+    // itself is 70's (481502).
+    public const int NetVersion = 72;
     public const int PublicCodeLength = 5;
     public const string CodeChars = "BCDFGHJKLMNPQRSTVWXZ23456789";
     public static int TestRoomSize;
@@ -124,6 +127,8 @@ public partial class NetworkBootstrap : MonoBehaviour
         if (kind == Lobby.Sandbox) return "SANDBOX";
         if (kind == Lobby.Potato) return "POTATO";
         if (kind == Lobby.HideSeek) return "HIDESEEK";
+        if (kind == Lobby.Freeze) return "FREEZE";
+        if (kind == Lobby.Rush) return "RUSH";
         return "";
     }
 
@@ -134,6 +139,8 @@ public partial class NetworkBootstrap : MonoBehaviour
         if (code == "SANDBOX") return Lobby.Sandbox;
         if (code == "POTATO") return Lobby.Potato;
         if (code == "HIDESEEK") return Lobby.HideSeek;
+        if (code == "FREEZE") return Lobby.Freeze;
+        if (code == "RUSH") return Lobby.Rush;
         return Lobby.Regular;
     }
 
@@ -182,6 +189,8 @@ public partial class NetworkBootstrap : MonoBehaviour
         if (kind == Lobby.Sandbox) return "SANDBOX";
         if (kind == Lobby.Potato) return "HOT POTATO";
         if (kind == Lobby.HideSeek) return "HIDE AND SEEK";
+        if (kind == Lobby.Freeze) return "FREEZE TAG";
+        if (kind == Lobby.Rush) return "MINING RUSH";
         return "REGULAR";
     }
 

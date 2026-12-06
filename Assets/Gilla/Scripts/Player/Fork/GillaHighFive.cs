@@ -5,6 +5,7 @@
 // Each player's game looks only at its own hands: when one of them meets another player's hand,
 // closing at speed, it sends NetworkApe.RPC_HighFive (NetworkApe.HighFive.cs) and every game in
 // the room plays it. Both players' games can see the same slap; the second one is dropped.
+// In Freeze Tag a runner's high five thaws a frozen player (GillaFreezeTag.HighFived).
 // Sets itself up on NetworkBootstrap's object, in every lobby.
 using System.Collections.Generic;
 using UnityEngine;
@@ -231,6 +232,7 @@ public class GillaHighFive : MonoBehaviour
         }
         Buzz(0.7f, 0.08f);
         GillaToast.Show(0, "HIGH FIVE!", Name(partner), false);
+        GillaFreezeTag.HighFived(me, partner);     // Freeze Tag: a runner's high five thaws the frozen
         float counted;
         float every = here != null ? here.countsEvery : 10f;
         if (!lastCounted.TryGetValue(partner.ownerRef, out counted) || Time.time - counted >= every)

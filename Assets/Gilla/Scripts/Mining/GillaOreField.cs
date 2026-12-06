@@ -187,6 +187,10 @@ public class GillaOreField : NetworkBehaviour
         if (veins != null) veins.Drop((GillaOre.Kind)kind, node);
     }
 
+    // Redux: on whoever owns the ore, when one breaks: whose strike broke it, and what it was (Mining Rush
+    // scores it, GillaMiningRush).
+    public static event System.Action<PlayerRef, GillaOre.Kind> Broke;
+
     // The owner counts a hit: enough of them and it breaks, and what it leaves is dropped (by whoever broke
     // it, if they're still here; else here).
     private void Count(int node, int amount, PlayerRef by)
@@ -202,6 +206,7 @@ public class GillaOreField : NetworkBehaviour
             Kinds.Set(node, 0);
             Damage.Set(node, 0);
             Changed.Set(node, Stamp);
+            if (Broke != null && !by.IsNone) Broke(by, (GillaOre.Kind)kind);
             if (!by.IsNone && by != Runner.LocalPlayer && InRoom(by))
             {
                 RPC_Broke(by, (ushort)node, kind);

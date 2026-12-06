@@ -76,6 +76,7 @@ public partial class GillaAtmosphere : MonoBehaviour
 
 	private static void Apply(Air a, float k)
 	{
+		a = GillaWeather.Over(a);     // Redux: the weather and the time of day, outside
 		float dark = GillaDarkness.Amount;
 		RenderSettings.fogColor = Color.Lerp(RenderSettings.fogColor, Color.Lerp(a.fog, Color.black, dark), k);
 		RenderSettings.fogDensity = Mathf.Lerp(RenderSettings.fogDensity, Mathf.Lerp(a.density, DarkDensity, dark), k);

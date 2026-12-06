@@ -1,6 +1,7 @@
 // The bubble over another player's head that shows their emote (GillaEmotes), drawn in the
 // game's pixel font on a quad the way NameTag is, with the ape's own tag material. It pops in,
-// bobs, faces your camera and goes after a few seconds. DANCE! also sways their ape to a beat.
+// bobs, faces your camera and goes after a few seconds. DANCE! also sways their ape to a beat, and
+// CHEER! bounces it.
 //
 // Runs after ApeAvatarDriver (order 100), which sets the body's turn and the head bone fresh
 // every frame, so the dance's sway is laid on top and never builds up.
@@ -20,6 +21,7 @@ public class GillaEmoteBubble : MonoBehaviour
     private const float Bpm = 120f;
     private const float Sway = 7f;           // degrees side to side, over two beats
     private const float Nod = 14f;           // degrees down on the beat
+    private const float Hop = 0.06f;         // m a cheer's bounce goes up (times the ape's size)
     private static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
     private static readonly Color32 Ink = new Color32(255, 255, 255, 255);
     private static readonly Color32 InkLow = new Color32(255, 210, 60, 255);
@@ -33,6 +35,8 @@ public class GillaEmoteBubble : MonoBehaviour
     private float startedAt = -10f;
     private float until = -10f;
     private float danceUntil = -10f;
+    private float cheerUntil = -10f;
+    private string held;
 
     public static GillaEmoteBubble For(NetworkApe ape)
     {
@@ -64,12 +68,39 @@ public class GillaEmoteBubble : MonoBehaviour
     public void Play(byte id)
     {
         Draw(GillaEmotes.Words[id]);
+        held = null;
         startedAt = Time.time;
         until = Time.time + ShowFor;
         if (id == GillaEmotes.Dance)
         {
             danceUntil = Time.time + DanceFor;
         }
+        if (id == GillaEmotes.Cheer)
+        {
+            cheerUntil = Time.time + DanceFor * 0.75f;
+        }
+        quad.enabled = true;
+    }
+
+    // A word held over their head (a mode's TAGGER, FROZEN, a team): kept up while it's asked for
+    // again before it runs out, drawn again only if it changes, and with no pop once it's up.
+    public void Hold(string word, float seconds)
+    {
+        if (string.IsNullOrEmpty(word))
+        {
+            return;
+        }
+        bool up = quad.enabled && Time.time < until;
+        if (!up || word != held)
+        {
+            Draw(word);
+            held = word;
+            if (!up)
+            {
+                startedAt = Time.time;
+            }
+        }
+        until = Mathf.Max(until, Time.time + seconds);
         quad.enabled = true;
     }
 
@@ -111,6 +142,10 @@ public class GillaEmoteBubble : MonoBehaviour
         {
             DanceStep(now);
         }
+        if (now < cheerUntil)
+        {
+            CheerStep(now);
+        }
         if (!quad.enabled)
         {
             return;
@@ -150,6 +185,24 @@ public class GillaEmoteBubble : MonoBehaviour
         if (driver.headBone != null)
         {
             driver.headBone.rotation = Quaternion.AngleAxis(bump * Nod, body.right) * driver.headBone.rotation;
+        }
+    }
+
+    // Bouncing on the spot, twice a beat, head thrown back at the top.
+    private void CheerStep(float now)
+    {
+        ApeAvatarDriver driver = owner.Driver;
+        if (driver == null)
+        {
+            return;
+        }
+        float beat = now * Bpm / 60f * 2f;
+        float up = Mathf.Abs(Mathf.Sin(beat * Mathf.PI));
+        Transform body = driver.transform;
+        body.position += Vector3.up * (up * Hop * Mathf.Max(body.lossyScale.y, 0.1f));
+        if (driver.headBone != null)
+        {
+            driver.headBone.rotation = Quaternion.AngleAxis(-up * Nod, body.right) * driver.headBone.rotation;
         }
     }
 
