@@ -6,6 +6,8 @@
 // Nothing's made from nothing: a networked thing only counts as kept once it's gone from the room
 // (Owed, watched even after you've left the stash), and a thing taken out is out of the stash first
 // (back in if it couldn't be made).
+// Redux: anyone's thing, not only your own: whoever lets go of it over the hopper gets it (GillaStashOthers;
+// a thing another player's game owns is asked for: GillaItemNet.RPC_StashFor).
 using System;
 using System.Collections.Generic;
 using Fusion;
@@ -36,6 +38,7 @@ public class GillaStash : MonoBehaviour
         public List<string> labels;
         public PlayerRef me;
         public int eats;
+        public bool remote;      // Redux: someone else's game owns it: asked for (GillaItemNet.RPC_StashFor)
     }
 
     private class Owed
@@ -49,6 +52,7 @@ public class GillaStash : MonoBehaviour
         public int eats;
         public int goneTick = -1;
         public float since;
+        public bool remote;      // Redux: kept only once the room has it as a stash's for you, not merely gone
     }
 
     private class OwedWatcher : MonoBehaviour
@@ -255,6 +259,13 @@ public class GillaStash : MonoBehaviour
             }
             // the room has it going into a stash for you: kept (and it's taken off the room)
             bool stashed = !gone && o.net != null && o.net.StashedFor(o.me, o.eats);
+            if (o.remote && gone && !stashed)
+            {
+                // Redux: someone else's thing that left the room without being kept for you: not yours
+                owed.RemoveAt(i);
+                Debug.LogWarning("[GillaStash] someone else's thing went before it was kept for you: not kept");
+                continue;
+            }
             if (gone || stashed)
             {
                 if (o.goneTick < 0 && o.runner != null && o.runner.IsRunning) o.goneTick = o.runner.Tick;
@@ -520,12 +531,18 @@ public class GillaStash : MonoBehaviour
     {
         if (hopper == null) return;
         refused.RemoveWhere(i => i == null || !InHopper(i));
+        GillaStashOthers.Look();
         for (int n = GillaItem.All.Count - 1; n >= 0; n--)
         {
             if (n >= GillaItem.All.Count) continue;
             GillaItem i = GillaItem.All[n];
-            if (i == null || i.Hand >= 0 || i.Gone || i.Swallowed || i.Pinned || !i.Mine || refused.Contains(i)) continue;
+            if (i == null || i.Hand >= 0 || i.Gone || i.Swallowed || i.Pinned || refused.Contains(i)) continue;
             if (!InHopper(i)) continue;
+            // Redux: whoever put it in gets it, whoever's it was (GillaStashOthers)
+            GillaStashOthers.Choice choice = GillaStashOthers.Decide(i.Mine, GillaStashOthers.PutInByMe(i), i.HeldByOther, GillaStashOthers.InHopperFor(i));
+            if (choice == GillaStashOthers.Choice.Skip) continue;
+            bool ask = choice == GillaStashOthers.Choice.Ask;
+            if (ask && !OnNetwork(i)) continue;
             GillaBackpack bag = i.GetComponent<GillaBackpack>();
             if (bag != null && bag.OnABack) continue;
             if (!Takes(i))
@@ -557,6 +574,26 @@ public class GillaStash : MonoBehaviour
             // how many times it had been eaten as it went in: the room has it as a stash's, paid to you,
             // once it's been eaten once more by a stash (GillaItemNet.StashedFor)
             g.eats = i.Net != null ? i.Net.Swallows : 0;
+            g.remote = ask;
+            if (ask)
+            {
+                // Redux: its owner's game puts it in for you (it hides it, and the room has it as yours);
+                // watched from now (it may leave the room before it's gone down here), so going down here
+                // is only for show and isn't counted twice
+                i.Net.RPC_StashFor(g.me, g.eats);
+                Owed o = new Owed();
+                o.labels = labels;
+                o.runner = i.Net.Runner;
+                o.item = i;
+                o.net = i.Net;
+                o.id = i.Net.Object.Id;
+                o.me = g.me;
+                o.eats = g.eats;
+                o.remote = true;
+                o.since = Time.unscaledTime;
+                Owe(o);
+                g.labels = new List<string>();
+            }
             i.Swallow(GillaItemNet.InStash);
             going.Add(g);
             Sfx.Play(putInSounds, i.transform.position, 0.75f, 0.94f, 1.06f);
@@ -605,6 +642,19 @@ public class GillaStash : MonoBehaviour
         return true;
     }
 
+    // Redux: whether a point is at any stash's hopper (a metre's grace: the owner's screen has it a little
+    // elsewhere), for the owner's game checking an ask (GillaItemNet.RPC_StashFor).
+    public static bool NearAHopper(Vector3 p)
+    {
+        foreach (GillaStash s in All)
+        {
+            if (s == null || s.hopper == null) continue;
+            float reach = s.hopper.lossyScale.magnitude * 0.5f + 1f;
+            if ((p - s.hopper.position).sqrMagnitude <= reach * reach) return true;
+        }
+        return false;
+    }
+
     private bool InHopper(GillaItem item)
     {
         return item != null && InSpace(item.transform.position);
@@ -637,7 +687,11 @@ public class GillaStash : MonoBehaviour
             if (g.t < 1f) continue;
             going.RemoveAt(n);
             GillaItem item = g.item;
-            if (OnNetwork(item) && !OfflineForTest)
+            if (g.remote)
+            {
+                item.Stashed();   // Redux: asked for already (owed since it went in): out of sight here
+            }
+            else if (OnNetwork(item) && !OfflineForTest)
             {
                 Owed o = new Owed();
                 o.labels = g.labels;
