@@ -179,8 +179,8 @@ public class BlackHoleField : MonoBehaviour
             float spin = Mathf.Clamp01(closeness) * 4f + 2f;
             float dy = center.y - rb.position.y;
             Vector3 target = dir * inward + tangent * spin + Vector3.up * dy + Vector3.up * dy;
-            Vector3 v = rb.velocity;
-            rb.velocity = v + (target - v) * k;
+            Vector3 v = rb.linearVelocity;
+            rb.linearVelocity = v + (target - v) * k;
             Vector3 av = rb.angularVelocity;
             rb.angularVelocity = av + (UnityEngine.Random.insideUnitSphere * 8f - av) * 0.05f;
             rb.WakeUp();
@@ -198,7 +198,7 @@ public class BlackHoleField : MonoBehaviour
             if (rb.isKinematic) continue;
             Vector3 away = (rb.position - at).normalized;
             Vector3 dir = (away + Vector3.up * 0.6f + UnityEngine.Random.insideUnitSphere * 0.4f).normalized;
-            rb.velocity = dir * UnityEngine.Random.Range(5f, 8.5f);
+            rb.linearVelocity = dir * UnityEngine.Random.Range(5f, 8.5f);
             rb.angularVelocity = UnityEngine.Random.insideUnitSphere * 12f;
         }
         gravityOff.Clear();

@@ -93,7 +93,7 @@ public class GillaPropDebris : MonoBehaviour
         go.AddComponent<BoxCollider>();
         Rigidbody body = go.AddComponent<Rigidbody>();
         body.mass = Mathf.Clamp(size.x * size.y * size.z * 600f, 0.05f, 4f);
-        body.velocity = velocity;
+        body.linearVelocity = velocity;
         body.angularVelocity = Random.insideUnitSphere * 10f;
         body.interpolation = RigidbodyInterpolation.Interpolate;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;

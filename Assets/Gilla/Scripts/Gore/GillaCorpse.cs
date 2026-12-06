@@ -124,7 +124,7 @@ public partial class GillaCorpse : MonoBehaviour
         get
         {
             if (TryGetComponent(out Rigidbody rb) && !rb.isKinematic)
-                return rb.velocity;
+                return rb.linearVelocity;
             return Vector3.zero;
         }
     }

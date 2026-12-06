@@ -457,7 +457,7 @@ public partial class GillaDoor : MonoBehaviour
         rb.position = at;
         rb.rotation = rot;
         rb.isKinematic = false;
-        rb.velocity = velocity;
+        rb.linearVelocity = velocity;
         rb.angularVelocity = spin;
         rb.WakeUp();
     }
@@ -477,7 +477,7 @@ public partial class GillaDoor : MonoBehaviour
         rb.rotation = rot;
         if (rb.isKinematic)
             return;
-        rb.velocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         rb.Sleep();
     }

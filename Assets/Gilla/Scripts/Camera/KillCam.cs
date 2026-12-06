@@ -217,7 +217,7 @@ public partial class KillCam : MonoBehaviour
         {
             float dt = Time.fixedDeltaTime;
             flying -= dt;
-            Vector3 v = body != null ? body.velocity : Vector3.zero;
+            Vector3 v = body != null ? body.linearVelocity : Vector3.zero;
             float speed2 = v.sqrMagnitude;
             float speed = Mathf.Sqrt(speed2);
             float impact = (flew + Physics.gravity * dt - v).magnitude;
@@ -495,7 +495,7 @@ public partial class KillCam : MonoBehaviour
             locomotion.Launch(velocity, launchGrace);
             return;
         }
-        body.velocity = velocity;
+        body.linearVelocity = velocity;
     }
 
     public void Shoved(Vector3 velocity)
@@ -506,7 +506,7 @@ public partial class KillCam : MonoBehaviour
             {
                 return;
             }
-            body.velocity = velocity + body.velocity;
+            body.linearVelocity = velocity + body.linearVelocity;
         }
     }
 
@@ -620,7 +620,7 @@ public partial class KillCam : MonoBehaviour
         }
         interp = body.interpolation;
         body.interpolation = RigidbodyInterpolation.None;
-        body.velocity = Vector3.zero;
+        body.linearVelocity = Vector3.zero;
         body.isKinematic = true;
     }
 

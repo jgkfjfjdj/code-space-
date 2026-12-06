@@ -105,7 +105,7 @@ public partial class GillaPickaxe : NetworkBehaviour
             item.Pinned = true;
             if (!item.Body.isKinematic)
             {
-                item.Body.velocity = Vector3.zero;
+                item.Body.linearVelocity = Vector3.zero;
                 item.Body.angularVelocity = Vector3.zero;
             }
         }

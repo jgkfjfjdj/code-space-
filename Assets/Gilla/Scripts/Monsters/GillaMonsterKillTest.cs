@@ -323,7 +323,7 @@ public class GillaMonsterKillTest : MonoBehaviour
             until = Time.time + 3f;
             while (Time.time < until && p != null && !p.Broken)
             {
-                float v = rb != null ? -rb.velocity.y : 0f;
+                float v = rb != null ? -rb.linearVelocity.y : 0f;
                 fastest = Mathf.Max(fastest, v);
                 if (samples.Count < 8 && Time.time - t0 >= samples.Count * 0.15f)
                     samples.Add((Time.time - t0).ToString("F2") + "s y" + (p.transform.position.y - y0).ToString("F2") + " v" + v.ToString("F1") + (rb != null && rb.isKinematic ? " KIN" : ""));
@@ -440,7 +440,7 @@ public class GillaMonsterKillTest : MonoBehaviour
                 if (g == null) { Log("   an item was GONE within 3.6 s"); continue; }
                 Rigidbody rb = g.GetComponent<Rigidbody>();
                 Log("   " + g.name + " fell " + (at0[g].y - g.transform.position.y).ToString("F2") + " m, now " + g.transform.position.ToString("F1") +
-                    (rb != null ? (rb.isKinematic ? " KINEMATIC" : "") + " v " + rb.velocity.magnitude.ToString("F1") : " no body") +
+                    (rb != null ? (rb.isKinematic ? " KINEMATIC" : "") + " v " + rb.linearVelocity.magnitude.ToString("F1") : " no body") +
                     (g.activeInHierarchy ? "" : " INACTIVE"));
             }
             yield return new WaitForSeconds(0.5f);

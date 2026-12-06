@@ -420,7 +420,7 @@ public partial class MonsterWounds : MonoBehaviour
         Vector3 flyDir = (outWay + up * 0.5f + rnd * 0.4f).normalized;
         float speed = throwSpeed;
         float k = UnityEngine.Random.Range(0.75f, 1.15f);
-        body.velocity = flyDir * speed * k;
+        body.linearVelocity = flyDir * speed * k;
         body.angularVelocity = UnityEngine.Random.insideUnitSphere * 9f;
 
         Collider[] mine = GetComponentsInChildren<Collider>(true);

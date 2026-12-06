@@ -323,11 +323,11 @@ namespace GorillaLocomotion
                     {
                         if (denormalizedVelocityAverage.magnitude * jumpMultiplier > maxJumpSpeed)
                         {
-                            playerRigidBody.velocity = denormalizedVelocityAverage.normalized * maxJumpSpeed;
+                            playerRigidBody.linearVelocity = denormalizedVelocityAverage.normalized * maxJumpSpeed;
                         }
                         else
                         {
-                            playerRigidBody.velocity = jumpMultiplier * denormalizedVelocityAverage;
+                            playerRigidBody.linearVelocity = jumpMultiplier * denormalizedVelocityAverage;
                         }
                     }
                 }
@@ -600,10 +600,10 @@ namespace GorillaLocomotion
             Rigidbody rb = playerRigidBody;
             if (slip <= 0f)
             {
-                rb.velocity = Vector3.zero;
+                rb.linearVelocity = Vector3.zero;
                 return move;
             }
-            rb.velocity = Vector3.ProjectOnPlane(rb.velocity, normal) * slip;
+            rb.linearVelocity = Vector3.ProjectOnPlane(rb.linearVelocity, normal) * slip;
             float into = Vector3.Dot(move, normal);
             float keep = into;
             if (into <= 0f)
@@ -619,8 +619,8 @@ namespace GorillaLocomotion
             {
                 return;
             }
-            Vector3 velocity = playerRigidBody.velocity;
-            playerRigidBody.velocity = velocity /* ? */;
+            Vector3 velocity = playerRigidBody.linearVelocity;
+            playerRigidBody.linearVelocity = velocity /* ? */;
         }
 
         public bool IsHandTouching(bool forLeftHand)
@@ -630,7 +630,7 @@ namespace GorillaLocomotion
 
         public void Slow(float keep)
         {
-            playerRigidBody.velocity = playerRigidBody.velocity * keep;
+            playerRigidBody.linearVelocity = playerRigidBody.linearVelocity * keep;
             denormalizedVelocityAverage = denormalizedVelocityAverage * keep;
             for (int i = 0; i < velocityHistory.Length; i++)
             {
@@ -641,7 +641,7 @@ namespace GorillaLocomotion
         public void Launch(Vector3 velocity, float seconds)
         {
             InitializeValues();
-            playerRigidBody.velocity = velocity;
+            playerRigidBody.linearVelocity = velocity;
             launchedUntil = Time.time + seconds;
         }
     }

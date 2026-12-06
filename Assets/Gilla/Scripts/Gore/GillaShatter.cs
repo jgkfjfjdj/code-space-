@@ -1048,7 +1048,7 @@ public static class GillaShatter
                 }
                 else
                 {
-                    rb.velocity = c.velocity;
+                    rb.linearVelocity = c.velocity;
                     rb.angularVelocity = c.spin;
                 }
                 if (job.notWith != null)

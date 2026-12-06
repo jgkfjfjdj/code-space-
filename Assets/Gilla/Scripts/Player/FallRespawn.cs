@@ -105,7 +105,7 @@ public class FallRespawn : MonoBehaviour
 			rb.position = transform.position;
 			if (!rb.isKinematic)
 			{
-				rb.velocity = Vector3.zero;
+				rb.linearVelocity = Vector3.zero;
 				rb.angularVelocity = Vector3.zero;
 			}
 		}

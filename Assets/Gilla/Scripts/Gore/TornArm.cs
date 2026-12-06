@@ -180,15 +180,15 @@ public partial class TornArm : MonoBehaviour
         body.mass = mass;
         body.interpolation = RigidbodyInterpolation.None;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
-        body.drag = 0.05f;
-        body.angularDrag = 0.8f;
+        body.linearDamping = 0.05f;
+        body.angularDamping = 0.8f;
         body.maxDepenetrationVelocity = 3f;
         body.maxAngularVelocity = 20f;
         body.solverIterations = 10;
         body.solverVelocityIterations = 2;
         body.sleepThreshold = 0.02f;
         body.inertiaTensor = mass * 0.02f * Vector3.one;
-        body.velocity = going + Vector3.Cross(spin, at - about);
+        body.linearVelocity = going + Vector3.Cross(spin, at - about);
         body.angularVelocity = spin;
         bodies[i] = body;
         t.gameObject.AddComponent<TornPiece>();
@@ -265,7 +265,7 @@ public partial class TornArm : MonoBehaviour
         {
             return on;
         }
-        on = new bool[GillaBloodied.BindposeCount(mesh)];
+        on = new bool[mesh.bindposeCount];
         var weights = mesh.GetAllBoneWeights();
         for (int i = 0; i < weights.Length; i++)
         {
@@ -425,7 +425,7 @@ public partial class TornArm : MonoBehaviour
         Put(link, at, rot);
         Rigidbody body = bodies[link];
         body.isKinematic = false;
-        body.velocity = velocity;
+        body.linearVelocity = velocity;
         body.angularVelocity = spin;
         for (int i = 0; i < 3; i++)
         {
@@ -451,7 +451,7 @@ public partial class TornArm : MonoBehaviour
         {
             if (!bodies[i].isKinematic)
             {
-                bodies[i].velocity = Vector3.zero;
+                bodies[i].linearVelocity = Vector3.zero;
                 bodies[i].angularVelocity = Vector3.zero;
                 bodies[i].Sleep();
             }

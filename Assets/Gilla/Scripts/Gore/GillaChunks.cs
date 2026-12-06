@@ -209,7 +209,7 @@ public static class GillaChunks
         Vector3 away = p.Bounds.center - at;
         away = away.sqrMagnitude > 1e-6f ? away.normalized : Vector3.up;
         Vector3 going = push.sqrMagnitude > 1e-6f ? push.normalized : Vector3.zero;
-        rb.velocity = (away * 0.8f + going * 0.5f + Vector3.up * 0.4f) * Push;
+        rb.linearVelocity = (away * 0.8f + going * 0.5f + Vector3.up * 0.4f) * Push;
         rb.angularVelocity = Random.insideUnitSphere * 2f;
     }
 }

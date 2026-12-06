@@ -111,10 +111,10 @@ public partial class GillaCorpse : MonoBehaviour
         rb.mass = mass;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
-        rb.drag = 0.05f;
-        rb.angularDrag = 0.6f;
+        rb.linearDamping = 0.05f;
+        rb.angularDamping = 0.6f;
         rb.maxDepenetrationVelocity = 3f;
-        rb.velocity = velocity;
+        rb.linearVelocity = velocity;
         rb.solverIterations = 20;
         rb.solverVelocityIterations = 8;
         rb.maxAngularVelocity = 15f;
@@ -326,7 +326,7 @@ public partial class GillaCorpse : MonoBehaviour
             Rigidbody rb;
             if (c.TryGetComponent<Rigidbody>(out rb) && !rb.isKinematic)
             {
-                going = rb.velocity;
+                going = rb.linearVelocity;
             }
             else
             {
@@ -391,7 +391,7 @@ public partial class GillaCorpse : MonoBehaviour
         Rigidbody rb;
         if (c.TryGetComponent<Rigidbody>(out rb) && !rb.isKinematic)
         {
-            going = rb.velocity;
+            going = rb.linearVelocity;
         }
         else
         {
@@ -486,7 +486,7 @@ public partial class GillaCorpse : MonoBehaviour
         for (int i = 0; i < bodies.Length; i++)
         {
             Rigidbody rb = bodies[i];
-            kept.Add(new ValueTuple<Rigidbody, Vector3, Vector3>(rb, rb.velocity, rb.angularVelocity));
+            kept.Add(new ValueTuple<Rigidbody, Vector3, Vector3>(rb, rb.linearVelocity, rb.angularVelocity));
             rb.isKinematic = true;
         }
         Renderer[] renderers = GetComponentsInChildren<Renderer>();
@@ -509,7 +509,7 @@ public partial class GillaCorpse : MonoBehaviour
         {
             if (k.Item1 == null) continue;
             k.Item1.isKinematic = false;
-            k.Item1.velocity = k.Item2;
+            k.Item1.linearVelocity = k.Item2;
             k.Item1.angularVelocity = k.Item3;
         }
     }

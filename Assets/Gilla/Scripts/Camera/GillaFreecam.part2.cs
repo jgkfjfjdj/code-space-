@@ -42,7 +42,7 @@ public partial class GillaFreecam : MonoBehaviour
             if (root.TryGetComponent<Rigidbody>(out body))
             {
                 body.position = root.position;
-                body.velocity = Vector3.zero;
+                body.linearVelocity = Vector3.zero;
             }
             p.InitializeValues();
         }

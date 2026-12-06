@@ -42,9 +42,7 @@ using Liv.Lck.DependencyInjection;
 using Liv.Lck.Recorder;
 using UnityEngine;
 using UnityEngine.Rendering;
-#if UNITY_6000_0_OR_NEWER
 using UnityEngine.Rendering.RenderGraphModule;
-#endif
 using UnityEngine.Rendering.Universal;
 using UnityEngine.XR;
 
@@ -765,7 +763,7 @@ public class GillaLivCamera : MonoBehaviour, ILckMonitor
         if (rb == null) return;
         if (!rb.isKinematic)
         {
-            rb.velocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
         rb.isKinematic = true;
@@ -1659,13 +1657,11 @@ public class GillaLivCamera : MonoBehaviour, ILckMonitor
             public MaterialPropertyBlock block = new MaterialPropertyBlock();
         }
 
-#if UNITY_6000_0_OR_NEWER
         private sealed class PassData
         {
             public List<Draw> draws;
             public int count;
         }
-#endif
 
         public LensHud()
         {
@@ -1703,8 +1699,6 @@ public class GillaLivCamera : MonoBehaviour, ILckMonitor
             return count > 0;
         }
 
-#if UNITY_6000_0_OR_NEWER
-        // Unity 6 / URP 17: render graph.
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
         {
             if (count == 0) return;
@@ -1728,22 +1722,6 @@ public class GillaLivCamera : MonoBehaviour, ILckMonitor
             }
             Drawn = count;
         }
-#else
-        // Unity 2022.3 / URP 14: no render graph; the pass draws into the camera's current target.
-        public override void Execute(ScriptableRenderContext context, ref RenderingData renderingData)
-        {
-            if (count == 0) return;
-            CommandBuffer cmd = CommandBufferPool.Get("GillaLivLensHud");
-            for (int i = 0; i < count; i++)
-            {
-                Draw d = draws[i];
-                cmd.DrawMesh(d.mesh, d.at, d.material, d.sub, 0, d.block);
-            }
-            context.ExecuteCommandBuffer(cmd);
-            CommandBufferPool.Release(cmd);
-            Drawn = count;
-        }
-#endif
     }
 
     private void LateUpdate()

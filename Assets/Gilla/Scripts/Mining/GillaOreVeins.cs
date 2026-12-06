@@ -534,7 +534,7 @@ public class GillaOreVeins : MonoBehaviour
         Rigidbody body = drop.GetComponent<Rigidbody>();
         if (body == null) return;
         if (!wait) body.isKinematic = false;
-        body.velocity = pop;
+        body.linearVelocity = pop;
         body.angularVelocity = UnityEngine.Random.insideUnitSphere * 8f;
         body.WakeUp();
     }

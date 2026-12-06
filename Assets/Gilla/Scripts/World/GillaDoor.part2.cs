@@ -597,7 +597,7 @@ public partial class GillaDoor : MonoBehaviour
         {
             upSpeed = Random.Range(3f, 4.5f);
         }
-        rb.velocity = dir * speed + Vector3.up * upSpeed;
+        rb.linearVelocity = dir * speed + Vector3.up * upSpeed;
         rb.angularVelocity = modeMap ? Vector3.zero : Random.insideUnitSphere * Random.Range(4f, 7f);
     }
 }

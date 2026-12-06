@@ -224,7 +224,7 @@ public class DesktopTestRig : MonoBehaviour
         grounded = Physics.SphereCast(origin, 0.2f, Vector3.down, out hit, 0.75f, ~0, QueryTriggerInteraction.Ignore)
                    && !hit.collider.transform.IsChildOf(transform);
 
-        Vector3 vel = body.velocity;
+        Vector3 vel = body.linearVelocity;
         Vector3 flatVel = new Vector3(vel.x, 0f, vel.z);
         float rate = Acceleration * (grounded ? 1f : AirControl);
         flatVel = Vector3.MoveTowards(flatVel, wish, rate * Time.fixedDeltaTime);
@@ -235,7 +235,7 @@ public class DesktopTestRig : MonoBehaviour
             vel.y = Mathf.Sqrt(2f * Mathf.Abs(Physics.gravity.y) * JumpHeight);
         }
         jumpQueued = false;
-        body.velocity = vel;
+        body.linearVelocity = vel;
     }
 
     private void OnDisable()

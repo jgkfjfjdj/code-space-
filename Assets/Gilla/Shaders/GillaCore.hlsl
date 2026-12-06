@@ -26,11 +26,7 @@
 //   #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
 //   #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
 //   #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
-//   #if UNITY_VERSION >= 600000
-//   #pragma multi_compile _ _CLUSTER_LIGHT_LOOP          (Unity 6 / URP 17 Forward+)
-//   #else
-//   #pragma multi_compile _ _FORWARD_PLUS                (Unity 2022.3 / URP 14 Forward+)
-//   #endif
+//   #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 //   #pragma multi_compile _ LIGHTMAP_ON
 //   #pragma multi_compile _ DIRLIGHTMAP_COMBINED
 //   #pragma multi_compile _ LIGHTMAP_SHADOW_MIXING
@@ -40,20 +36,6 @@
 // URP strips every combination your pipeline assets / scenes never use at build time.
 
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-
-// ApplyShadowClamping is URP 17 (Unity 6). On URP 14 (Unity 2022.3) do what its own
-// ShadowCasterPass.hlsl does: clamp the caster to the near plane.
-#if UNITY_VERSION < 600000
-float4 ApplyShadowClamping(float4 positionCS)
-{
-#if UNITY_REVERSED_Z
-    positionCS.z = min(positionCS.z, UNITY_NEAR_CLIP_VALUE);
-#else
-    positionCS.z = max(positionCS.z, UNITY_NEAR_CLIP_VALUE);
-#endif
-    return positionCS;
-}
-#endif
 
 // ---------------------------------------------------------------------------------------------
 // Baked GI: lightmaps for static objects, light probes (SH) for everything else.
@@ -137,19 +119,7 @@ half3 GillaShadeLight(Light l, half3 n, half3 v, half3 albedo, half gloss)
 //     GILLA_ADDITIONAL_LIGHTS_END
 // Inside the block `light` is the current Light and `lightIndex` its index.
 // ---------------------------------------------------------------------------------------------
-// URP 17 (Unity 6) calls the clustered loop USE_CLUSTER_LIGHT_LOOP, URP 14 (Unity 2022.3) calls it
-// USE_FORWARD_PLUS; ClusterInit / ClusterNext / URP_FP_* are the same in both.
-#if defined(USE_CLUSTER_LIGHT_LOOP) && USE_CLUSTER_LIGHT_LOOP
-    #define GILLA_CLUSTERED 1
-    #define GILLA_SUBTRACTIVE_LIGHT_CHECK CLUSTER_LIGHT_LOOP_SUBTRACTIVE_LIGHT_CHECK
-#elif defined(USE_FORWARD_PLUS) && USE_FORWARD_PLUS
-    #define GILLA_CLUSTERED 1
-    #define GILLA_SUBTRACTIVE_LIGHT_CHECK FORWARD_PLUS_SUBTRACTIVE_LIGHT_CHECK
-#else
-    #define GILLA_CLUSTERED 0
-#endif
-
-#if defined(_ADDITIONAL_LIGHTS) && GILLA_CLUSTERED
+#if defined(_ADDITIONAL_LIGHTS) && USE_CLUSTER_LIGHT_LOOP
     #define GILLA_ADDITIONAL_LIGHTS_BEGIN(posWS, posCS, mask) { \
         float3 gillaLightPos = (posWS); half4 gillaLightMask = (mask); \
         ClusterIterator gillaClusterIt = ClusterInit(GetNormalizedScreenSpaceUV(posCS), gillaLightPos, 0); \
@@ -160,7 +130,7 @@ half3 GillaShadeLight(Light l, half3 n, half3 v, half3 albedo, half gloss)
             if (gillaDirIndex < gillaDirCount) { lightIndex = gillaDirIndex; gillaDirIndex++; } \
             else if (ClusterNext(gillaClusterIt, lightIndex)) { lightIndex += URP_FP_DIRECTIONAL_LIGHTS_COUNT; } \
             else break; \
-            GILLA_SUBTRACTIVE_LIGHT_CHECK \
+            CLUSTER_LIGHT_LOOP_SUBTRACTIVE_LIGHT_CHECK \
             Light light = GetAdditionalLight(lightIndex, gillaLightPos, gillaLightMask);
     #define GILLA_ADDITIONAL_LIGHTS_END } }
 #elif defined(_ADDITIONAL_LIGHTS)

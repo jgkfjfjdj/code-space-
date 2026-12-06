@@ -146,7 +146,7 @@ Assets/
 
 ## Getting started
 
-1. Install Unity **2022.3.62f2** (LTS). Add **Android Build Support** if you want to build for Quest. (Unity 6 also works: see [Unity versions](#unity-versions).)
+1. Install Unity **6000.3.21f1**. Add **Android Build Support** if you want to build for Quest.
 2. Clone this repository (it's big, about 5 GB) and add the folder to Unity Hub. The first import takes a while.
 3. Open `Assets/Gilla/Scenes/Loading.unity` and press **Play**.
 
@@ -175,23 +175,6 @@ This copy is set up for **this fork's** servers (its own Photon apps and PlayFab
 
 1. Switch the build target to **Android** (**File → Build Profiles**). The project is already set up for Quest.
 2. Plug in the headset and use **Build And Run**, or **Gilla → Build Quest APK**.
-
-### Unity versions
-
-The project is set up for **Unity 2022.3.62f2** with URP 14. The code and shaders also build on **Unity 6** (URP 17); open the project there and let Unity upgrade the packages.
-
-- **Packages** (`Packages/manifest.json`): URP 14.0.12, uGUI 1.0.0 + TextMeshPro 3.0.9, Input System 1.14.0, OpenXR 1.13.2, XR Management 4.4.1, ProBuilder 5.2.3, AI Navigation 1.1.5. The Unity 6-only modules (accessibility, adaptive performance, hierarchy core) are removed. `packages-lock.json` is deleted, so Unity writes a new one.
-- **Rigidbody**: the scripts use `velocity` / `drag` / `angularDrag`, the 2022.3 names. Unity 6 compiles these with "obsolete" warnings, and its API Updater can rename them back.
-- **Version-specific code** sits behind `#if UNITY_6000_0_OR_NEWER`:
-  - the LIV lens HUD pass (render graph on Unity 6, `Execute` on 2022.3);
-  - XR foveated rendering (a Unity 6 API; on 2022.3 foveation comes from the OpenXR / Meta settings);
-  - `Mesh.bindposeCount` (2022.3 uses `bindposes.Length`).
-- **Shaders**:
-  - The lit shaders compile Forward+ with `_CLUSTER_LIGHT_LOOP` on Unity 6 and `_FORWARD_PLUS` on 2022.3, chosen by `UNITY_VERSION`.
-  - `GillaCore.hlsl` handles both macro sets and supplies `ApplyShadowClamping` on URP 14.
-  - The Quest uber post shader's XR visibility-mesh pass is Unity 6 only.
-- **Assets**: the 97 Rigidbodies and the item physics material are saved in the 2022.3 format, which Unity 6 upgrades on load.
-- **If you upgrade the packages on 2022.3**: Input System, OpenXR and XR Management versions newer than the ones above may need Unity 6. Check the package's page in the Package Manager before upgrading.
 
 ## Use your own servers
 

@@ -336,6 +336,6 @@ public partial class GillaStrands : MonoBehaviour
         }
         float f = Mathf.Min(m / size * 34f, 26f);
         pulled.AddForce(toA / m * f * share, ForceMode.Acceleration);
-        pulled.velocity = pulled.velocity /* ? */;
+        pulled.linearVelocity = pulled.linearVelocity /* ? */;
     }
 }

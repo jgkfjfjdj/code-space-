@@ -18,7 +18,7 @@ public partial class GillaCorpse : MonoBehaviour
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         rb.maxDepenetrationVelocity = 3f;
-        rb.velocity = velocity;
+        rb.linearVelocity = velocity;
         rb.angularVelocity = spin;
         IgnoreYou(box);
         Ragdoll(rb, velocity);

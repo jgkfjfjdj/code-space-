@@ -811,7 +811,7 @@ public class GillaStash : MonoBehaviour
     {
         if (item == null || item.Body == null || item.Body.isKinematic) return;
         Vector3 way = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized + Vector3.up * 1.2f;
-        item.Body.velocity = way * 1.6f;
+        item.Body.linearVelocity = way * 1.6f;
     }
 
     private static Bounds WholeOf(GillaItem item)
@@ -904,7 +904,7 @@ public class GillaStash : MonoBehaviour
             if (pop)
             {
                 Vector3 way = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
-                item.Body.velocity = way * 0.5f + Vector3.down * 0.2f;
+                item.Body.linearVelocity = way * 0.5f + Vector3.down * 0.2f;
             }
         }
     }

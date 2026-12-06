@@ -301,7 +301,7 @@ public class GillaCaveWater : MonoBehaviour
         float headTop;
         int headW = WaterAt(eyes, 0f, out headTop);
         bool headUnder = headW >= 0 && eyes.y < headTop;
-        Vector3 v = body != null ? body.velocity : Vector3.zero;
+        Vector3 v = body != null ? body.linearVelocity : Vector3.zero;
         if (inBody && !Swimming)
         {
             // In: a splash as big as you came in hard, its rings, and a jolt in your hands.
@@ -373,7 +373,7 @@ public class GillaCaveWater : MonoBehaviour
             {
                 v = v.normalized * swimMost;
             }
-            body.velocity = v;
+            body.linearVelocity = v;
         }
         wasSprung = sprung;
         if (inBody) Wake(eyes, top, v);

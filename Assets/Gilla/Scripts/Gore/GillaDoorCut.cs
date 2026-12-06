@@ -486,7 +486,7 @@ public class GillaDoorCut : MonoBehaviour
             {
                 if (rbs[r] != null && !rbs[r].isKinematic)
                 {
-                    rbs[r].velocity += push[i];
+                    rbs[r].linearVelocity += push[i];
                 }
             }
         }

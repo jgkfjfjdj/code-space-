@@ -66,14 +66,8 @@ Shader "Hidden/Gilla/UberPost" {
 			ZWrite Off ZTest LEqual Blend Off Cull Off
 
 			HLSLPROGRAM
-			// The visibility mesh helper is URP 17 (Unity 6) only. URP 14 (Unity 2022.3) never draws
-			// pass 1, so there it is the plain full-screen pass.
-			#if UNITY_VERSION >= 600000
 			#include "Packages/com.unity.render-pipelines.universal/Shaders/XR/XRVisibilityMeshHelper.hlsl"
 			#pragma vertex VertVisibilityMeshXR
-			#else
-			#pragma vertex Vert
-			#endif
 			#pragma fragment FragUberPost
 			#pragma multi_compile_local_fragment _ _LINEAR_TO_SRGB_CONVERSION
 			#pragma multi_compile_local_fragment _ _USE_FAST_SRGB_LINEAR_CONVERSION

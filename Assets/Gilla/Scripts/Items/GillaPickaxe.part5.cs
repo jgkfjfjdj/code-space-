@@ -119,7 +119,7 @@ public partial class GillaPickaxe : NetworkBehaviour
         {
             handKnown = item.Hand >= 0;
             handWas = at;
-            handGoing = item.Hand < 0 && item.Body != null && !item.Body.isKinematic ? item.Body.velocity : Vector3.zero;
+            handGoing = item.Hand < 0 && item.Body != null && !item.Body.isKinematic ? item.Body.linearVelocity : Vector3.zero;
             return;
         }
         Vector3 now = (at - handWas) / dt;

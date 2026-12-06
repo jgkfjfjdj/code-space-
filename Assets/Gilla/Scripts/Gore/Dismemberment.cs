@@ -578,7 +578,7 @@ public partial class Dismemberment : MonoBehaviour
             Rigidbody rb = chunk.AddComponent<Rigidbody>();
             rb.mass = 0.1f;
             rb.interpolation = RigidbodyInterpolation.Interpolate;
-            rb.velocity = push + (away + jitter) * (2f + (float)rng.NextDouble() * 3f);
+            rb.linearVelocity = push + (away + jitter) * (2f + (float)rng.NextDouble() * 3f);
             rb.angularVelocity = jitter * 20f;
             TornPiece tp = chunk.AddComponent<TornPiece>();
             tp.dropSounds = dropSounds;
@@ -686,7 +686,7 @@ public partial class Dismemberment : MonoBehaviour
             rb.mass = p.id != ApePart.Head ? 2f : 3f;
             rb.interpolation = RigidbodyInterpolation.Interpolate;
             rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-            rb.velocity = impulse;
+            rb.linearVelocity = impulse;
             rb.angularVelocity = Random.insideUnitSphere * spin;
         }
 

@@ -1004,7 +1004,7 @@ public class GillaBackpack : NetworkBehaviour, IStateAuthorityChanged
         }
         Vector3 at = mouth.position + mouth.up * 0.06f;
         Vector3 going = mouth.up * 0.9f + UnityEngine.Random.insideUnitSphere * 0.25f;
-        if (item != null && item.Body != null && !item.Body.isKinematic) going += item.Body.velocity;
+        if (item != null && item.Body != null && !item.Body.isKinematic) going += item.Body.linearVelocity;
         // Out of it first (so it can't be had twice), back in if it couldn't be made.
         int took;
         if (!TakeLast(out took)) return;
@@ -1047,7 +1047,7 @@ public class GillaBackpack : NetworkBehaviour, IStateAuthorityChanged
                     if (b != null)
                     {
                         b.isKinematic = false;
-                        b.velocity = going;
+                        b.linearVelocity = going;
                     }
                 });
             }
@@ -1064,7 +1064,7 @@ public class GillaBackpack : NetworkBehaviour, IStateAuthorityChanged
         if (body != null)
         {
             body.isKinematic = false;
-            body.velocity = going;
+            body.linearVelocity = going;
         }
         return go.GetComponent<GillaItem>();
     }

@@ -67,7 +67,7 @@ public class GillaBoomboxGrab : MonoBehaviour
 
         rb = gameObject.AddComponent<Rigidbody>();
         rb.mass = 12f;
-        rb.angularDrag = 0.5f;
+        rb.angularDamping = 0.5f;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         rb.isKinematic = true;   // stays on its table until someone picks it up
