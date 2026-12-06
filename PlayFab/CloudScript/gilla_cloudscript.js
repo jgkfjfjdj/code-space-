@@ -3,6 +3,7 @@
 //
 // handlers.reportPlayer  a player report from the game (GillaCloud.Reported) -> the moderators' Discord
 // handlers.botReport     something odd the game saw (GillaBotReport)          -> the moderators' Discord
+// handlers.cheatReport   what the game's anti-cheat found (GillaAntiCheat)    -> Discord, strikes, maybe a ban
 //
 // handlers.Publish       what a player owns and which staff tags it may wear, for everyone to check (sign-in)
 // handlers.Admin         the owner menu's admin pages (owners, devs): look up, give, ban, unban, menus
@@ -180,6 +181,109 @@ handlers.botReport = function (args, context) {
     return { ok: true };
 };
 
+
+// ===================================================================================================
+// Anti-cheat (GillaAntiCheat in the game). Each finding comes once a game session; the server counts
+// strikes on the account (internal data, which the player can't see or change) and posts each one to
+// Discord. It only bans if you switch that on below: a client's own reports can't be fully trusted
+// either way (a cheater can stop them; an honest player's odd device can trip one), so look before you
+// turn it on. Staff are never banned by it.
+// >>>>> ANTI-CHEAT SETTINGS <<<<<
+var ANTICHEAT_WEBHOOK_URL = "";          // its own Discord channel (empty: DISCORD_WEBHOOK_URL)
+var ANTICHEAT_BAN_AFTER_HARD = 0;        // ban after this many hard findings (0: never ban, only report)
+var ANTICHEAT_BAN_HOURS = 72;            // how long that ban lasts
+var ANTICHEAT_REPORTS_PER_HOUR = 10;
+var ANTICHEAT_KEY = "Gilla.AntiCheat";
+var ANTICHEAT_CHECKS = ["modloader", "hooking", "debugger", "modified", "tampered", "memory", "speed", "rooted", "custom"];
+var ANTICHEAT_HARD = ["modloader", "hooking", "debugger", "modified"];
+
+function readStrikes() {
+    try {
+        var r = server.GetUserInternalData({ PlayFabId: currentPlayerId, Keys: [ANTICHEAT_KEY] });
+        if (r && r.Data && r.Data[ANTICHEAT_KEY] && r.Data[ANTICHEAT_KEY].Value) {
+            return JSON.parse(r.Data[ANTICHEAT_KEY].Value);
+        }
+    } catch (e) {
+        log.error("reading anti-cheat strikes: " + e);
+    }
+    return { total: 0, hard: 0, checks: {}, times: [], first: 0, last: 0 };
+}
+
+function saveStrikes(st) {
+    var data = {};
+    data[ANTICHEAT_KEY] = JSON.stringify(st);
+    try {
+        server.UpdateUserInternalData({ PlayFabId: currentPlayerId, Data: data });
+    } catch (e) {
+        log.error("saving anti-cheat strikes: " + e);
+    }
+}
+
+function displayNameOf(id) {
+    try {
+        var p = server.GetPlayerProfile({ PlayFabId: id, ProfileConstraints: { ShowDisplayName: true } });
+        if (p && p.PlayerProfile && p.PlayerProfile.DisplayName) return p.PlayerProfile.DisplayName;
+    } catch (e) { }
+    return "";
+}
+
+handlers.cheatReport = function (args, context) {
+    args = args || {};
+    var check = clean(args.check, 20).toLowerCase();
+    if (ANTICHEAT_CHECKS.indexOf(check) < 0) check = "custom";
+    var hard = ANTICHEAT_HARD.indexOf(check) >= 0;     // the server decides, not the game's say
+    var t = now();
+    var st = readStrikes();
+    st.times = recent(st.times, 60 * 60 * 1000);
+    if (st.times.length >= ANTICHEAT_REPORTS_PER_HOUR) {
+        return { ok: false, refused: "too many this hour", wait: 60 * 60 * 1000 - (t - st.times[0]) };
+    }
+    st.times.push(t);
+    st.total = (st.total || 0) + 1;
+    if (hard) st.hard = (st.hard || 0) + 1;
+    st.checks = st.checks || {};
+    st.checks[check] = (st.checks[check] || 0) + 1;
+    if (!st.first) st.first = t;
+    st.last = t;
+
+    var roles = rolesOf(currentPlayerId);
+    var banned = false;
+    if (ANTICHEAT_BAN_AFTER_HARD > 0 && hard && st.hard >= ANTICHEAT_BAN_AFTER_HARD && !roles.any) {
+        try {
+            server.BanUsers({ Bans: [{
+                PlayFabId: currentPlayerId,
+                DurationInHours: ANTICHEAT_BAN_HOURS,
+                Reason: "Anti-cheat: " + check
+            }] });
+            banned = true;
+        } catch (e) {
+            log.error("anti-cheat ban of " + currentPlayerId + ": " + e);
+        }
+    }
+    saveStrikes(st);
+
+    var url = webhookSet(ANTICHEAT_WEBHOOK_URL) ? ANTICHEAT_WEBHOOK_URL : DISCORD_WEBHOOK_URL;
+    if (webhookSet(url)) {
+        var name = clean(displayNameOf(currentPlayerId), 40) || "?";
+        postToDiscord(url, {
+            username: "Gilla Anti-Cheat",
+            allowed_mentions: { parse: [] },
+            embeds: [{
+                title: (hard ? "HARD: " : "") + check + (banned ? " (banned " + ANTICHEAT_BAN_HOURS + " h)" : ""),
+                description: clean(args.detail, 300) || "-",
+                color: banned ? 10038562 : (hard ? 15158332 : 15105570),
+                fields: [
+                    { name: "Player", value: name + "\n`" + currentPlayerId + "`" + (roles.any ? "\n(staff)" : ""), inline: true },
+                    { name: "Strikes", value: st.total + " (" + (st.hard || 0) + " hard)", inline: true },
+                    { name: "Room", value: clean(args.room, 60) || "-", inline: true },
+                    { name: "Platform", value: clean(args.platform, 30) + " / " + clean(args.version, 30), inline: true }
+                ],
+                timestamp: new Date(t).toISOString()
+            }]
+        });
+    }
+    return { ok: true, banned: banned };
+};
 
 // ===================================================================================================
 // Staff: who is what, by PlayFab ID (Game Manager > Players > pick the player > "PlayFab ID").

@@ -28,7 +28,7 @@ star [Tdiz's repository](https://github.com/Tdiz-1/Gilla-Project-Open-Source) an
 | Pets | Six pets (SLIME, BAT, DRONE, GHOST, ROCKY, GLOWBUG) bought with coins on the computer's PETS page; yours follows you (fliers at your shoulder, walkers hopping beside you), everyone sees it, and touching a pet makes it happy | `Player/Fork/GillaPets.cs`, `Network/Fork/NetworkApe.Pets.cs`, `UI/Fork/GillaComputer.Pets.cs` |
 | Mining upgrades | Bought with bolts on the computer's UPGRADE page, five levels each: POWER (+25% pick damage a level, capped at the ore field's 24 a hit), FORTUNE (+10% bolts a level for ore and crystal you recycle), HASTE (-10% wait between strikes a level) | `Mining/Fork/GillaMiningUpgrades.cs`, `UI/Fork/GillaComputer.Upgrades.cs` (hooked into `Mining/GillaMinePick.cs` and `Items/GillaRecycler.Tally.cs`) |
 | Gun PvP | A lobby of its own (room `PVP`), played in the base, ported from Keo's "GunPVP Minimal" v1.3 (a PUN package) to Fusion: everyone holds a gun; the right trigger fires a hitscan shot (walls stop it). 100 health, 25 a body hit, 40 a head shot; at none you're sent back to the spawn. Health bars over heads and on your left hand, a kill feed, kills and deaths per player, health back after 5 s out of the fight, 3 s of protection after respawning, and a safe zone round the spawn where nobody can shoot or be shot. The shot player's own game checks each hit | `Modes/Fork/GillaGunPvp.cs`, `Network/Fork/NetworkApe.GunPvp.cs`, `Camera/Fork/KillCam.Home.cs` |
-| EzAdmin anti-cheat | The EzAdmin SDK (v2.0.0 package, client 2.10.0, from [ezadmin.online](https://ezadmin.online)) in `Assets/EzAdmin`, added to the game at runtime: mod loaders, injected code, debuggers, memory editing, hooking tools, rooted devices and speed hacks are reported to your EzAdmin dashboard / Discord, and an injection tool closes the game. It also gives EzAdmin's kicks, mutes, freezes and announcements. Needs this game's PlayFab title added to an EzAdmin account (see below) | `Backend/Fork/GillaEzAdmin.cs`, `Assets/EzAdmin/` |
+| Anti-cheat | The game's own (no paid service): mod loaders (MelonLoader, BepInEx, Harmony...), hooking tools (Frida, Xposed, LSPosed...), debuggers and GameGuardian-style tracing, re-signed / modded APKs, builds changed after they were made, memory editing of coins and bolts (kept masked: `GillaSecureInt`), speed hacks and rooted devices. Each finding goes to the `cheatReport` CloudScript, which posts it to your Discord webhook and counts strikes; a mod loader, hooking tool, debugger or re-signed APK also closes the game. Banning is off until you turn it on (below) | `Backend/Fork/GillaAntiCheat.cs`, `Backend/Fork/GillaSecureInt.cs`, `PlayFab/CloudScript/gilla_cloudscript.js` (`cheatReport`) |
 | MODES page | A new page on the computer: 1-6 joins a public Regular, Hot Potato, Hide and Seek, Freeze Tag, Mining Rush or Gun PvP room | `UI/Fork/GillaComputer.Modes.cs` |
 | Owner menu panel | On a headset, the owner menu floats in front of you and is used with a right-hand pointer | `ModMenu/Fork/ModMenu.Panel.cs` |
 | More daily quests | Six new quests (below) | `GillaQuests.cs` |
@@ -65,24 +65,21 @@ already had (a day's quests are still picked 3 at a time, and saved quests from 
 are kept). With the PlayFab economy on (the default, `GillaEconomySettings.asset`), coins for
 quests go straight to PlayFab, so the CloudScript needs no change for them.
 
-### Turning EzAdmin on
+### Anti-cheat setup
 
-The SDK is in the project and starts itself (`GillaEzAdmin`), but it reports nothing until EzAdmin knows
-this game:
+It runs by itself in builds (in the editor it only logs). To get its reports:
 
-1. Make an account on [ezadmin.online](https://ezadmin.online) and add this game's PlayFab title there
-   (the dashboard explains what it needs from PlayFab).
-2. Switch on the anti-cheat and the actions you want (Discord reports, kicks) on the dashboard.
-3. Don't run the SDK's Setup Wizard's sign-in step or add `EzAdminAutoLogin`: `GillaCloud` already signs
-   players in, and `GillaEzAdmin` turns the SDK's own sign-in off so players don't get a second PlayFab account.
+1. Upload `PlayFab/CloudScript/gilla_cloudscript.js` (it has the new `cheatReport` function) and set its
+   `DISCORD_WEBHOOK_URL` (or `ANTICHEAT_WEBHOOK_URL` for a channel of its own).
+2. Optional, Android/Quest: put your release certificate's SHA-256 in `GillaAntiCheat.ExpectedCertificate`
+   (each build logs its own: `[GillaAntiCheat] signed with ...`), so modded, re-signed APKs are caught.
+3. Optional: `ANTICHEAT_BAN_AFTER_HARD` in the CloudScript (0 = only report) bans after that many hard
+   findings, for `ANTICHEAT_BAN_HOURS`. Staff are never banned by it. Watch the reports for a while first.
 
-What it sends to ezadmin.online: the PlayFab title ID and the player's PlayFab session ticket, a device
-fingerprint, the platform and app version, Android device signals (rooted, developer mode, ADB, sideloaded,
-emulator, hooking), the room the player is in, anything the anti-cheat finds, and (if switched on on the
-dashboard) the game's errors. The editor checks ezadmin.online for SDK updates every 6 hours and asks
-before changing any file. Release builds must use IL2CPP (the SDK's build guard stops Mono release builds;
-Android already uses IL2CPP). Turn it off with `GillaEzAdmin.Enabled = false` or the `GILLA_NO_EZADMIN`
-define.
+It runs on the player's device, so a determined cheater can get past it, and it can't see cheats that
+only change what a player sends (that's the server's job: CloudScript checks, and each player's game
+checking hits on itself, as Gun PvP does). `GillaAntiCheat.Enabled = false` turns it off;
+`GillaAntiCheat.CloseOnHard = false` makes it report without closing the game.
 
 ## What's in it
 

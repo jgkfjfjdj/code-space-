@@ -12,8 +12,9 @@ public static class Coins
     // Off: nothing is free. (The build defaulted this on until signed in; the test project never gives infinite coins.)
     public static bool Infinite = false;
     private static bool loaded;
-    private static int balance;
-    private static int bolts;
+    // Redux: masked in memory (GillaSecureInt), so memory editors can't find or change them unseen.
+    private static GillaSecureInt balance;
+    private static GillaSecureInt bolts;
     private static readonly HashSet<string> owned = new HashSet<string>();
 
     public static event Action Changed;
