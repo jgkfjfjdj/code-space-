@@ -1,0 +1,19 @@
+<!-- Copyright (c) 2026 EzAdmin. All rights reserved. Licensed under the EzAdmin Client License. See LICENSE-CLIENT.txt. -->
+<!--
+  EzAdmin - keep the reply types PlayFab fills in by reflection.
+
+  Xbox, PlayStation, Quest, iOS and WebGL builds all use IL2CPP, which strips code
+  that looks unused. PlayFab sets these fields by NAME, so to the linker they look
+  unused - and at "Medium" or "High" stripping they vanish. The build still
+  succeeds; every link attempt then silently reports failure on those platforms
+  only. This file stops that.
+
+  Keep this file anywhere under Assets/. If you move the EzAdmin scripts into
+  their own assembly definition, change "Assembly-CSharp" below to that name.
+-->
+<linker>
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="EzAdmin.Client.EzAdminClient/RedeemResponse" preserve="all" />
+    <type fullname="EzAdmin.Client.EzAdminClient/StatusResponse" preserve="all" />
+  </assembly>
+</linker>
