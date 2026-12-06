@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/stripes-banner-v2.png" alt="Claudes Plan" width="100%">
+  <img src=".github/stripes-banner-v2.png" alt="Gilla" width="100%">
 </p>
 
 <p align="center">
@@ -8,15 +8,65 @@
   <img src="https://gilla-stat-tiles.wannabeweirdguy.workers.dev/repo/Gilla-Open-Source/views.svg" alt="Views" height="68">
 </p>
 
-## $\color{#FF6A1C}{\textsf{Project Summary}}$
+A VR ape game for Quest, built in Unity with Photon Fusion and PlayFab. This is a fork of
+[stripesvr/Gilla-Open-Source](https://github.com/stripesvr/Gilla-Open-Source) with extra features on top.
 
-- $\color{#FF6A1C}{\textsf{Monsters}}$ that hunt, grab and tear players apart, and you can play as one
-- $\color{#FF6A1C}{\textsf{Game modes}}$, including Be The Monster and Don't Splash
-- $\color{#FF6A1C}{\textsf{Gold{,} bolts and torn-off body parts}}$ you can grab and throw
-- $\color{#FF6A1C}{\textsf{Doors}}$ that crush your arms off
-- $\color{#FF6A1C}{\textsf{A shop}}$ with colours, cosmetics and a size menu
-- $\color{#FF6A1C}{\textsf{An in-game computer}}$ join codes, change your color, and more!
-- $\color{#FF6A1C}{\textsf{A jukebox}}$ you can carry around that plays songs for the whole room
+## $\color{#FF6A1C}{\textsf{Features}}$
+
+- **Monsters** that hunt, grab and tear players apart, and you can play as one
+- **Game modes**: Be The Monster, Don't Splash and Hot Potato
+- **Gold, bolts and torn-off body parts** you can grab and throw
+- **Doors** that crush your arms off
+- **A shop** with colours, cosmetics, a size menu and a bolt shop
+- **An in-game computer** to join codes, change your colour and more
+- **A jukebox** you can carry around that plays songs for the whole room
+- **Daily quests** that pay XP and coins
+
+## $\color{#FF6A1C}{\textsf{Added in this fork}}$
+
+| Feature | What it does | Scripts |
+|---------|--------------|---------|
+| Backflips | Flick the right stick down to backflip | `Player/Fork/GillaBackflip.cs` |
+| Emotes | HI!, GG, LOL, HELP! and DANCE! bubbles over your head, seen by the room | `Player/Fork/GillaEmotes.cs`, `GillaEmoteBubble.cs`, `Network/NetworkApe.Emotes.cs` |
+| Hot Potato | A lobby of its own (room `POTATO`): pass the fused potato by touch, last one standing wins | `Modes/Fork/GillaHotPotato.cs`, `Network/NetworkApe.HotPotato.cs` |
+| Owner menu panel | The owner menu floats in front of you and is used with a right-hand pointer | `ModMenu/ModMenu.Panel.cs` |
+| More daily quests | Five new quests (see below) | `Progression/GillaQuests.cs` |
+| PlayFab CloudScript | The server side: coins, shop, quests, add-ons and admin | `CloudScript/gilla-cloudscript.js` |
+| Fixes | Bolt shop items spawn for everyone, banned players are kicked, fur texture set on URP | `Shop/GillaBoltShop.cs`, `Backend/GillaCloud.cs`, `Player/ApeColor.cs` |
+
+All of these set themselves up at runtime, with no scene changes, except the Hot Potato button:
+duplicate a mode button (`GillaModeButton`) in `Main.unity` and set its Room to `POTATO`.
+`NetVersion` is 40, so these builds don't share rooms with older ones.
+
+## $\color{#FF6A1C}{\textsf{Controls}}$
+
+| Action | Quest | Desktop |
+|--------|-------|---------|
+| Backflip | Right stick down | B |
+| Emote: HI! | Click the left stick | 1 |
+| Emote: GG / LOL / HELP! / DANCE! | Hold the left stick and push up / right / left / down | 2 / 3 / 4 / 5 |
+| Owner menu: open or close | Y | M (editor) |
+| Owner menu: press a row | Point with your right hand, pull the right trigger | Click it (editor) |
+| Pass the hot potato | Touch another player with the hand holding it | - |
+
+## $\color{#FF6A1C}{\textsf{Daily quests}}$
+
+Three quests a day, picked from the list below. Each pays the XP shown plus 50 coins.
+
+| Quest | XP | Quest | XP |
+|-------|----|-------|----|
+| Recycle 5 things | 200 | Travel 1000 metres | 175 |
+| Recycle a gold bar | 150 | Play Be The Monster | 200 |
+| Recycle a diamond | 300 | Get caught by a monster | 100 |
+| Recycle for 50 bolts | 200 | Play Don't Splash | 100 |
+| Open 10 hazard doors | 125 | **Do 10 backflips** | 150 |
+| Smash 3 windows | 125 | **Send 5 emotes** | 100 |
+| Use your flashlight 3 min | 150 | **Hit someone with an egg** | 125 |
+| | | **Light 3 dynamite** | 150 |
+| | | **Buy from the bolt shop** | 125 |
+
+New quests are in **bold**. To add one, add it to the end of `GillaQuests.Pool` and add its XP to
+the end of `QUEST_XP` in the CloudScript: the server pays by position in the list.
 
 ## $\color{#FF6A1C}{\textsf{Getting started}}$
 
@@ -26,27 +76,53 @@
 
 ## $\color{#FF6A1C}{\textsf{Online setup}}$
 
-The private keys and backend aren't included. To play online, add your own free IDs:
+This fork already has its Photon and PlayFab IDs set. To use your own, change them here:
 
 | Setting | File |
 |---------|------|
 | Photon Fusion app ID | `Assets/Resources/PhotonAppSettings.asset` (`AppIdFusion`) |
 | Photon Voice app ID | `Assets/Resources/PhotonAppSettings.asset` (`AppIdVoice`) |
-| PlayFab title ID | `Assets/Resources/PlayFabSharedSettings.asset` (`TitleId`) |
+| PlayFab title ID | `Assets/Resources/PlayFabSharedSettings.asset` (`TitleId`), and the copy in `Assets/PlayFabSDK/Shared/Public/Resources/` |
+
+Then, in PlayFab:
+
+1. Upload `CloudScript/gilla-cloudscript.js` under **Automation > CloudScript > Revisions (Legacy)** and deploy it.
+2. To be an owner, put your PlayFab ID in the Title Internal Data key `GillaOwners`.
+
+## $\color{#FF6A1C}{\textsf{Project structure}}$
+
+```
+Assets/
+├── Scenes/                 Loading.unity (start here) and Main.unity
+├── Scripts/Assembly-CSharp/
+│   ├── Network/            Photon Fusion: joining rooms, each player's networked ape
+│   ├── Backend/            PlayFab sign-in, purchases, names and titles
+│   ├── Progression/        Daily quests, XP and levels, coins and bolts, leaderboard
+│   ├── Player/             The VR rig, hands, avatar, turning, kill cam, name tags
+│   │   └── Fork/           Backflips and emotes
+│   ├── Monsters/           Monster AI, playing as a monster, monster gore and wounds
+│   ├── Gore/               Blood, wounds, tearing off limbs, corpses, stains
+│   ├── Modes/              Be The Monster, Don't Splash, map votes, rounds
+│   │   └── Fork/           Hot Potato
+│   ├── Items/              Grabbable items: dynamite, eggs, pickaxe, bear trap, boombox
+│   ├── Shop/               Cosmetics, the cosmetic terminal, shop stands, bolt shop
+│   ├── ModMenu/            The owner/OP/size menus and who gets them
+│   ├── UI/                 HUD, toasts, pixel font, in-game computer, boards
+│   ├── World/              Doors, glass, lighting, surfaces, map areas, test dummies
+│   ├── Audio/              Music, sound effects, voice
+│   └── GorillaLocomotion/  Arm-based movement (the Player class)
+├── Shader/                 Ape fur, gore and effects shaders
+├── Resources/              Photon and PlayFab settings, loaded at runtime
+├── Photon/, PlayFabSDK/    Third-party SDKs
+└── (AnimationClip, Material, Mesh, Texture2D, ...)  Game assets, by type
+CloudScript/                PlayFab server script
+```
+
+Most scripts are reconstructed from a built game, so many have `/* ? */` marks where the
+reconstruction wasn't sure, and big classes are split across `.part2`, `.part3`... files.
+Scripts that start with `// Redux` were added or fixed by hand.
 
 ## $\color{#FF6A1C}{\textsf{Notes}}$
 
-This is a hobby project, so it's not perfect. Some textures and shaders are approximations of the original, and some systems are still rough. Bug reports, fixes and ideas are welcome.
-
-## $\color{#FF6A1C}{\textsf{Added in this fork}}$
-
-- $\color{#FF6A1C}{\textsf{Backflips}}$: flick the right stick down (B on desktop). `GillaBackflip.cs`
-- $\color{#FF6A1C}{\textsf{DO 10 BACKFLIPS}}$, a new daily quest (one flip counted every 3 s). `GillaQuests.cs`
-- $\color{#FF6A1C}{\textsf{Emotes}}$: click the left stick for HI!, or hold it and push for GG, LOL, HELP! or DANCE! (keys 1-5 on desktop). `GillaEmotes.cs`, `GillaEmoteBubble.cs`, `NetworkApe.Emotes.cs`
-- $\color{#FF6A1C}{\textsf{Hot Potato}}$, a lobby of its own (room code `POTATO`): pass the fused potato by touch, last one standing wins. `GillaHotPotato.cs`, `NetworkApe.HotPotato.cs`, `NetworkBootstrap.cs`
-- $\color{#FF6A1C}{\textsf{PlayFab CloudScript}}$ for the game's server calls (coins, shop, quests, add-ons, admin). `CloudScript/gilla-cloudscript.js`
-- $\color{#FF6A1C}{\textsf{Owner menu panel}}$: press Y to bring the owner menu up in front of you (Y again puts it away); point with your right hand and pull the trigger to press. `ModMenu.Panel.cs`
-
-These set themselves up at runtime. To reach Hot Potato, duplicate a mode button (`GillaModeButton`) in `Main.unity` and set its Room to `POTATO`. `NetVersion` is 40, so these builds don't share rooms with older ones.
-
-To use the CloudScript, upload `CloudScript/gilla-cloudscript.js` in PlayFab under Automation > Revisions (Legacy) and deploy it. Put your PlayFab ID in Title Internal Data `GillaOwners` to be an owner.
+This is a hobby project, so it's not perfect. Some textures and shaders are approximations of the
+original, and some systems are still rough. Bug reports, fixes and ideas are welcome.

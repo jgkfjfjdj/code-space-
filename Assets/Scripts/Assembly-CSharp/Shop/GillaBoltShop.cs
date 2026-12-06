@@ -252,6 +252,7 @@ public class GillaBoltShop : MonoBehaviour
             if (Spawn(item, out why))
             {
                 Coins.SpendBolts(item.price, item.name);
+                GillaQuests.Report(GillaQuests.Stat.BoltShopBuys, 1);
                 Say(item.label + " IN THE TRAY", MintText);
                 Play(buySound);
                 return;

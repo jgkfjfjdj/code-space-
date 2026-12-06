@@ -173,6 +173,7 @@ public class GillaEmotes : MonoBehaviour
         }
         // You don't see your own ape's head, so say it by your hand instead.
         GillaToast.Show(0, "EMOTE", Words[id], false);
+        GillaQuests.Report(GillaQuests.Stat.Emotes, 1);
     }
 
     // Every player's game, for every emote sent in the room (NetworkApe.RPC_Emote).

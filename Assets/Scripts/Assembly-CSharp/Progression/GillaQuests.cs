@@ -19,7 +19,11 @@ public static class GillaQuests
         Caught = 10,
         TryOn = 11,
         SplashRace = 12,
-        Backflips = 13      // Redux: GillaBackflip reports each finished flip
+        Backflips = 13,     // Redux: GillaBackflip reports each finished flip
+        Emotes = 14,        // Redux: GillaEmotes, each emote you send
+        EggHits = 15,       // Redux: GillaEgg, an egg you threw hitting another player
+        DynamiteLit = 16,   // Redux: GillaDynamite, each stick you light
+        BoltShopBuys = 17   // Redux: GillaBoltShop, each thing you buy
     }
 
     public sealed class Quest
@@ -55,10 +59,15 @@ public static class GillaQuests
         // Redux: new quests go on the end only (the server pays by index:
         // CloudScript/gilla-cloudscript.js QUEST_XP, which must get the same XP).
         new Quest(Stat.Backflips, 10, 150, "DO 10 BACKFLIPS"),
+        new Quest(Stat.Emotes, 5, 100, "SEND 5 EMOTES"),
+        new Quest(Stat.EggHits, 1, 125, "HIT SOMEONE WITH AN EGG"),
+        new Quest(Stat.DynamiteLit, 3, 150, "LIGHT 3 DYNAMITE"),
+        new Quest(Stat.BoltShopBuys, 1, 125, "BUY FROM THE BOLT SHOP"),
     };
     // Redux: how many quests there were before the backflip one. A day whose quests were already
-    // picked from the shorter list (saved before the update) keeps them, so nobody's half-done
-    // quests change under them on the day the update arrives.
+    // picked from a shorter list (saved before an update) keeps them, so nobody's half-done
+    // quests change under them on the day the update arrives: each save keeps the size it was
+    // picked from, and saves from before that was kept were all picked from these 12.
     private const int PoolBeforeBackflips = 12;
     private static int pickedFrom = PoolBeforeBackflips;
     private static readonly int[] Repurposed = new int[] { 11 };

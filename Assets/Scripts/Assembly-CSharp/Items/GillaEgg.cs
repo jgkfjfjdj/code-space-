@@ -124,6 +124,10 @@ public class GillaEgg : NetworkBehaviour
             }
             if (Near(a, b, ape.head /* ? */.position, BodyDown, BodyRound, out at))
             {
+                if (ape != NetworkApe.Local)
+                {
+                    GillaQuests.Report(GillaQuests.Stat.EggHits, 1);   // Redux: only the thrower's game looks
+                }
                 Break(at, (at - ape.head /* ? */.position).normalized, ape.Object.InputAuthority.PlayerId /* ? */, null);
                 return;
             }

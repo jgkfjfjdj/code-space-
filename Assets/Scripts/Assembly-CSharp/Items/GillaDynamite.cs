@@ -305,6 +305,7 @@ public class GillaDynamite : NetworkBehaviour
                 burnHere = 0f;
                 litHere = true;
             }
+            GillaQuests.Report(GillaQuests.Stat.DynamiteLit, 1);   // Redux: lit from your own hand
             if (item != null)
             {
                 int hand = item.Hand;
