@@ -4,7 +4,8 @@
 // while it dips and the controller buzzes: yank the rod (or pull the trigger; C on PC) within the bite to
 // hook what's on the line, and it reels in. Too soon and you reel in nothing; too late and it gets away.
 // A catch pays bolts (Coins.AddBolts), bigger ones more, and everyone sees it held up over you.
-// The rod isn't offered in the Sandbox (its tablet has the right stick's click) or as a monster.
+// The rod isn't offered in the Sandbox (its tablet has the right stick's click), in GUN PVP (the trigger
+// fires the gun there) or as a monster.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -162,7 +163,7 @@ public class GillaFishing : MonoBehaviour
     private void Update()
     {
         NetworkApe me = NetworkApe.Local;
-        bool can = me != null && me.rightHand != null && me.head != null && !MonsterPlayer.IsMonster && !GillaSandbox.InSandboxRoom && !GillaFreecam.On;
+        bool can = me != null && me.rightHand != null && me.head != null && !MonsterPlayer.IsMonster && !GillaSandbox.InSandboxRoom && !GillaFreecam.On && !GillaGunPvp.InPvp;
         bool toggle = Toggled();
         if (!can)
         {

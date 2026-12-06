@@ -27,13 +27,14 @@ star [Tdiz's repository](https://github.com/Tdiz-1/Gilla-Project-Open-Source) an
 | Fishing | Click the right stick (G on PC) for a rod everyone can see; hold the trigger, swing and let go to cast (C on PC). In the cave's water the bobber floats until a bite (4-15 s, sooner in the rain): yank within the bite to hook it. Eight catches from an OLD BOOT to a GOLDEN GILLAFISH, paid in bolts (bigger ones more); not in the Sandbox or as a monster | `Player/Fork/GillaFishing.cs`, `Network/Fork/NetworkApe.Fishing.cs` |
 | Pets | Six pets (SLIME, BAT, DRONE, GHOST, ROCKY, GLOWBUG) bought with coins on the computer's PETS page; yours follows you (fliers at your shoulder, walkers hopping beside you), everyone sees it, and touching a pet makes it happy | `Player/Fork/GillaPets.cs`, `Network/Fork/NetworkApe.Pets.cs`, `UI/Fork/GillaComputer.Pets.cs` |
 | Mining upgrades | Bought with bolts on the computer's UPGRADE page, five levels each: POWER (+25% pick damage a level, capped at the ore field's 24 a hit), FORTUNE (+10% bolts a level for ore and crystal you recycle), HASTE (-10% wait between strikes a level) | `Mining/Fork/GillaMiningUpgrades.cs`, `UI/Fork/GillaComputer.Upgrades.cs` (hooked into `Mining/GillaMinePick.cs` and `Items/GillaRecycler.Tally.cs`) |
-| MODES page | A new page on the computer: 1-5 joins a public Regular, Hot Potato, Hide and Seek, Freeze Tag or Mining Rush room | `UI/Fork/GillaComputer.Modes.cs` |
+| Gun PvP | A lobby of its own (room `PVP`), played in the base, ported from Keo's "GunPVP Minimal" v1.3 (a PUN package) to Fusion: everyone holds a gun; the right trigger fires a hitscan shot (walls stop it). 100 health, 25 a body hit, 40 a head shot; at none you're sent back to the spawn. Health bars over heads and on your left hand, a kill feed, kills and deaths per player, health back after 5 s out of the fight, 3 s of protection after respawning, and a safe zone round the spawn where nobody can shoot or be shot. The shot player's own game checks each hit | `Modes/Fork/GillaGunPvp.cs`, `Network/Fork/NetworkApe.GunPvp.cs`, `Camera/Fork/KillCam.Home.cs` |
+| MODES page | A new page on the computer: 1-6 joins a public Regular, Hot Potato, Hide and Seek, Freeze Tag, Mining Rush or Gun PvP room | `UI/Fork/GillaComputer.Modes.cs` |
 | Owner menu panel | On a headset, the owner menu floats in front of you and is used with a right-hand pointer | `ModMenu/Fork/ModMenu.Panel.cs` |
 | More daily quests | Six new quests (below) | `GillaQuests.cs` |
 
 They set themselves up at runtime: no scene changes are needed. Pets owned and mining upgrade levels are kept on the device (PlayerPrefs), not in the PlayFab catalog; their prices are taken from your coins / bolts like other purchases. Hot Potato, Hide and Seek, Freeze
-Tag and Mining Rush are joined from the computer's MODES page (or a mode button whose Room is
-`POTATO`, `HIDESEEK`, `FREEZE` or `RUSH`). `NetworkBootstrap.NetVersion` is 73, so these builds
+Tag, Mining Rush and Gun PvP are joined from the computer's MODES page (or a mode button whose Room is
+`POTATO`, `HIDESEEK`, `FREEZE`, `RUSH` or `PVP`). `NetworkBootstrap.NetVersion` is 74, so these builds
 don't share rooms with builds without the additions. Infection, friends and parties aren't in this list: the base game has its own.
 
 ### Controls added
@@ -47,8 +48,9 @@ don't share rooms with builds without the additions. Infection, friends and part
 | Thaw a frozen player (Freeze Tag) | High-five them while you're running | - |
 | Sandbox spawn tablet | Click the right stick (as an ape, in the SANDBOX); poke a row with your right hand | Tab; click a row |
 | Owner menu (panel) | Y opens or closes it; point with your right hand, pull the right trigger | M (as before) |
-| Change mode | Computer: MODES page, 1-5 | Same |
-| Fishing rod out / away | Click the right stick (outside the SANDBOX) | G |
+| Change mode | Computer: MODES page, 1-6 | Same |
+| Fire (Gun PvP) | Right trigger, aiming with your right hand | V, aiming where you look |
+| Fishing rod out / away | Click the right stick (outside the SANDBOX and GUN PVP) | G |
 | Cast | Hold the right trigger, swing the rod, let go | C |
 | Hook a bite / reel in | Yank the rod, or pull the right trigger | C |
 | Buy / put out a pet | Computer: PETS page, 1-6 (OPTION 1 puts it away) | Same |

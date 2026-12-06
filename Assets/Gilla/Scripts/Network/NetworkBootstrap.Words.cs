@@ -34,6 +34,7 @@ public partial class NetworkBootstrap
             case Lobby.HideSeek: return CarryMark + "H";
             case Lobby.Freeze: return CarryMark + "F";
             case Lobby.Rush: return CarryMark + "R";
+            case Lobby.Pvp: return CarryMark + "G";
         }
         return "";
     }
@@ -51,6 +52,7 @@ public partial class NetworkBootstrap
             case 'H': return Lobby.HideSeek;
             case 'F': return Lobby.Freeze;
             case 'R': return Lobby.Rush;
+            case 'G': return Lobby.Pvp;
         }
         return null;
     }
@@ -174,6 +176,7 @@ public partial class NetworkBootstrap
             case Lobby.HideSeek: return "HIDE AND SEEK";
             case Lobby.Freeze: return "FREEZE TAG";
             case Lobby.Rush: return "MINING RUSH";
+            case Lobby.Pvp: return "GUN PVP";
         }
         return "THE BASE";
     }
