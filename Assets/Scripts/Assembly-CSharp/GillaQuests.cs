@@ -18,7 +18,8 @@ public static class GillaQuests
         MonsterRound = 9,
         Caught = 10,
         TryOn = 11,
-        SplashRace = 12
+        SplashRace = 12,
+        Backflips = 13      // Redux: GillaBackflip reports each finished flip
     }
 
     public sealed class Quest
@@ -51,7 +52,15 @@ public static class GillaQuests
         new Quest(Stat.MonsterRound, 1, 200, "PLAY BE THE MONSTER"),
         new Quest(Stat.Caught, 1, 100, "GET CAUGHT BY A MONSTER"),
         new Quest(Stat.SplashRace, 1, 100, "PLAY DON'T SPLASH"),
+        // Redux: new quests go on the end only (the server pays by index:
+        // CloudScript/gilla-cloudscript.js QUEST_XP, which must get the same XP).
+        new Quest(Stat.Backflips, 10, 150, "DO 10 BACKFLIPS"),
     };
+    // Redux: how many quests there were before the backflip one. A day whose quests were already
+    // picked from the shorter list (saved before the update) keeps them, so nobody's half-done
+    // quests change under them on the day the update arrives.
+    private const int PoolBeforeBackflips = 12;
+    private static int pickedFrom = PoolBeforeBackflips;
     private static readonly int[] Repurposed = new int[] { 11 };
     public const int Count = 3;
     public const int CoinsEach = 50;
@@ -207,13 +216,15 @@ public static class GillaQuests
             return;
         }
         day = d;
-        Pick(today, d, false);
-        Array.Clear(progress, 0, 3);
-        Array.Clear(claimed, 0, 3);
         string saved = PlayerPrefs.GetString("Gilla.Quests", "");
         string[] parts = saved.Split('|');
         int savedDay;
-        if (parts.Length > 2 && int.TryParse(parts[0], out savedDay) && savedDay == d)
+        bool savedToday = parts.Length > 2 && int.TryParse(parts[0], out savedDay) && savedDay == d;
+        pickedFrom = savedToday ? SavedPoolSize(parts) : Pool.Length;
+        Pick(today, d, false);
+        Array.Clear(progress, 0, 3);
+        Array.Clear(claimed, 0, 3);
+        if (savedToday)
         {
             Quest[] into;
             if (parts.Length < 4)
@@ -262,9 +273,21 @@ public static class GillaQuests
         return q.stat == Stat.Stow;
     }
 
+    // Redux: the pool size a save was picked from, its 5th part; saves from before it was kept
+    // were all picked from the list without the backflip quest.
+    private static int SavedPoolSize(string[] parts)
+    {
+        int size;
+        if (parts.Length > 4 && int.TryParse(parts[4], out size) && 0 < size && size <= Pool.Length)
+        {
+            return size;
+        }
+        return PoolBeforeBackflips;
+    }
+
     private static void Pick(GillaQuests.Quest[] into, int d, bool withRetired)
     {
-        int[] order = new int[Pool.Length];
+        int[] order = new int[pickedFrom];
         for (int i = 0; i < order.Length; i++)
         {
             order[i] = i;
@@ -317,7 +340,8 @@ public static class GillaQuests
             claimed[0] ? "1" : "0",
             claimed[1] ? "1" : "0",
             claimed[2] ? "1" : "0",
-            "|2"
+            "|2|",
+            pickedFrom.ToString()
         });
         PlayerPrefs.SetString("Gilla.Quests", value);
         PlayerPrefs.Save();

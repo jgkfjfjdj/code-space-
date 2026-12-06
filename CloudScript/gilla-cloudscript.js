@@ -71,8 +71,8 @@ var ADDONS = {
 // The bolt shop (GillaBoltShop.Catalog): item -> bolts.
 var BOLT_SHOP = { Dynamite: 50, BearTrap: 35, Egg: 5 };
 
-// Daily quests (GillaQuests.Pool, by index): the XP each pays.
-var QUEST_XP = [200, 150, 300, 200, 125, 125, 150, 125, 175, 200, 100, 100];
+// Daily quests (GillaQuests.Pool, by index): the XP each pays. Index 12 is "DO 10 BACKFLIPS".
+var QUEST_XP = [200, 150, 300, 200, 125, 125, 150, 125, 175, 200, 100, 100, 150];
 
 // Admin roles (ModMenu.Admin.cs) -> the marker in "owned" the game looks for (ModMenuAccess.Adopt).
 var ROLES = { owner: "ModMenu", op: "OPMenu", size: "SizeMenu", punch: "PunchMenu" };

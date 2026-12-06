@@ -15,6 +15,8 @@
 //
 // On PC with no headset (DesktopTestRig) press B: there the desktop rig owns the body's turn, so
 // only the camera flips (with the same hop).
+//
+// Each whole flip counts toward the "DO 10 BACKFLIPS" daily quest (GillaQuests.Stat.Backflips).
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -262,6 +264,8 @@ public class GillaBackflip : MonoBehaviour
         if (t >= 1f)
         {
             End();
+            // Only a whole flip counts (one cut short by a grab or the monster doesn't).
+            GillaQuests.Report(GillaQuests.Stat.Backflips, 1);
         }
     }
 
